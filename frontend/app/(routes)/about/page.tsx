@@ -2,6 +2,7 @@
 
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 
 export default function AboutPage() {
     useAnalytics();
@@ -32,15 +33,35 @@ export default function AboutPage() {
     // Next year Feb 2027: 3 * 2 = 6. Sem 6. Correct.
     // Aug 2026: 2 * 2 = 4. Month > 6. Sem = 5. Correct.
 
+    const [aboutData, setAboutData] = useState<any>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetch("/api/data")
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.about) {
+                    setAboutData(data.about);
+                }
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error(err);
+                setLoading(false);
+            });
+    }, []);
+
     const startYear = 2024;
     let semester = (today.getFullYear() - startYear) * 2;
     if (today.getMonth() >= 6) { // July onwards
         semester += 1;
     }
-    // Correction: If user is in 4th sem in Feb 2026, the calc gives 4.
-    // If user started in 2024.
 
     const yearOfStudy = Math.ceil(semester / 2);
+
+    if (loading) {
+        return <div className="flex justify-center py-20"><div className="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin" /></div>;
+    }
 
     return (
         <div className="max-w-4xl mx-auto py-12 px-4">
@@ -53,9 +74,9 @@ export default function AboutPage() {
                     {/* Profile & Quick Stats */}
                     <div className="w-full md:w-1/3 space-y-6">
                         <div className="aspect-square rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 relative">
-                            {/* Placeholder for Profile image or upload */}
+                            {/* Profile image */}
                             <div className="absolute inset-0">
-                                <img src="/profile.jpg" alt="Priyanshu Raj" className="w-full h-full object-cover" />
+                                <img src={aboutData?.photoUrl || "/profile.jpg"} alt="Priyanshu Raj" className="w-full h-full object-cover" />
                             </div>
                         </div>
 
@@ -86,16 +107,19 @@ export default function AboutPage() {
                         </div>
 
                         <div className="space-y-4 text-slate-700 leading-relaxed text-lg">
-                            <p>
-                                I am a Full Stack Developer currently pursuing my B.Tech in Computer Science and Engineering at Maharshi Dayanand University. I specialize in bridging the gap between complex business requirements and structured, scalable technical architecture.
-                            </p>
-                            <p>
-                                My current focus is on building high-performance web applications using <span className="text-slate-900 font-medium">Next.js</span>, <span className="text-slate-900 font-medium">FastAPI (Python)</span>, and <span className="text-slate-900 font-medium">MySQL</span>.
-                            </p>
-                            <p>
-                                One of my primary current projects is developing a comprehensive <span className="text-indigo-600 font-medium">Warehouse Management System</span>, where I am applying modern data modeling techniques to solve real-world inventory and logistics challenges.
-                            </p>
+                            {aboutData?.bioParagraphs?.map((p: string, idx: number) => (
+                                <p key={idx}>{p}</p>
+                            )) || (
+                                <p>Loading bio...</p>
+                            )}
                         </div>
+
+                        {aboutData?.currentWorking && (
+                            <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-xl">
+                                <h3 className="text-indigo-900 font-semibold mb-2">Current Focus</h3>
+                                <p className="text-indigo-700 text-sm">{aboutData.currentWorking}</p>
+                            </div>
+                        )}
 
                         <div className="border-t border-slate-200 pt-8">
                             <h2 className="text-2xl font-semibold mb-6 flex items-center gap-2">
@@ -103,14 +127,16 @@ export default function AboutPage() {
                                 Experience
                             </h2>
                             <div className="space-y-8">
-                                <div className="relative pl-8 border-l border-slate-200 pb-2">
-                                    <div className="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-primary border-2 border-white shadow-sm"></div>
-                                    <h3 className="text-xl font-bold text-slate-900">Full Stack Engineer</h3>
-                                    <p className="text-primary mb-2">Mobeology Communication Pvt Ltd</p>
-                                    <p className="text-muted-foreground">
-                                        Worked on full-stack development, contributing to the architecture and implementation of scalable web solutions.
-                                    </p>
-                                </div>
+                                {aboutData?.experience?.map((exp: any, idx: number) => (
+                                    <div key={idx} className="relative pl-8 border-l border-slate-200 pb-2">
+                                        <div className="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-primary border-2 border-white shadow-sm"></div>
+                                        <h3 className="text-xl font-bold text-slate-900">{exp.title}</h3>
+                                        <p className="text-primary mb-2">{exp.company}</p>
+                                        <p className="text-muted-foreground">
+                                            {exp.description}
+                                        </p>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>

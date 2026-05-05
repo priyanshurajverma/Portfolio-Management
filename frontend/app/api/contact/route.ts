@@ -3,9 +3,9 @@ import nodemailer from 'nodemailer';
 
 export async function POST(req: Request) {
     try {
-        const { name, email, message } = await req.json();
+        const { name, email, contactNumber, message } = await req.json();
 
-        if (!name || !email || !message) {
+        if (!name || !email || !contactNumber || !message) {
             return NextResponse.json(
                 { error: 'Name, email, and message are required' },
                 { status: 400 }
@@ -27,11 +27,12 @@ export async function POST(req: Request) {
             to: process.env.EMAIL_TO || process.env.SMTP_USER, // Receiver address (your email)
             replyTo: email, // Reply-to the user who filled the form
             subject: `New Contact Form Submission from ${name}`,
-            text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+            text: `Name: ${name}\nEmail: ${email}\nContact Number: ${contactNumber}\n\nMessage:\n${message}`,
             html: `
                 <h3>New Contact Request</h3>
                 <p><strong>Name:</strong> ${name}</p>
                 <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Contact Number:</strong> ${contactNumber}</p>
                 <p><strong>Message:</strong></p>
                 <p>${message.replace(/\n/g, '<br>')}</p>
             `,

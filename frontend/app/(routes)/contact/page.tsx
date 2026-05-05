@@ -10,7 +10,7 @@ import { Loader2, Mail, Send } from "lucide-react";
 export default function ContactPage() {
     useAnalytics();
 
-    const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+    const [formData, setFormData] = useState({ name: "", email: "", contactNumber: "", message: "" });
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -28,7 +28,7 @@ export default function ContactPage() {
             }
 
             setStatus("success");
-            setFormData({ name: "", email: "", message: "" });
+            setFormData({ name: "", email: "", contactNumber: "", message: "" });
         } catch (error) {
             console.error(error);
             setStatus("error");
@@ -80,6 +80,18 @@ export default function ContactPage() {
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                 className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary transition-all text-slate-900 placeholder:text-muted-foreground"
                                 placeholder="you@example.com"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="contactNumber" className="block text-sm font-medium text-slate-700 mb-1">Contact Number</label>
+                            <input
+                                type="tel"
+                                id="contactNumber"
+                                required
+                                value={formData.contactNumber}
+                                onChange={(e) => setFormData({ ...formData, contactNumber: e.target.value })}
+                                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary transition-all text-slate-900 placeholder:text-muted-foreground"
+                                placeholder="+1 (555) 000-0000"
                             />
                         </div>
                         <div>

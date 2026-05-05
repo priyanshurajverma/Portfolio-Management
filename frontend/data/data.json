@@ -1,0 +1,84 @@
+{
+  "about": {
+    "photoUrl": "/profile.jpg",
+    "resumeUrl": "/resume.pdf",
+    "bioParagraphs": [
+      "I am a Full Stack Developer currently pursuing my B.Tech in Computer Science and Engineering at Maharshi Dayanand University. I specialize in bridging the gap between complex business requirements and structured, scalable technical architecture.",
+      "My current focus is on building high-performance web applications using Next.js, FastAPI (Python), and MySQL.",
+      "One of my primary current projects is developing a comprehensive Warehouse Management System, where I am applying modern data modeling techniques to solve real-world inventory and logistics challenges."
+    ],
+    "experience": [
+      {
+        "id": "1",
+        "title": "Full Stack Engineer",
+        "company": "",
+        "description": "Worked on full-stack development, contributing to the architecture and implementation of scalable web solutions. Hands on Experience in building the modern Wordpress full theme with the contact form ads manager and other features without any external plugins "
+      }
+    ],
+    "currentWorking": "One of my primary current projects is developing a comprehensive Warehouse Management System, where I am applying modern data modeling techniques to solve real-world inventory and logistics challenges."
+  },
+  "projects": [
+    {
+      "id": "1",
+      "title": "E-Commerce Dashboard",
+      "description": "A comprehensive dashboard for managing data, visualizing sales trends, and tracking inventory in real-time.",
+      "tags": [
+        "Next.js",
+        "Recharts",
+        "Supabase"
+      ],
+      "demoUrl": "#",
+      "repoUrl": "#",
+      "image": "/projects/ecommerce.png"
+    },
+    {
+      "id": "2",
+      "title": "AI Content Generator",
+      "description": "SaaS application that uses OpenAI GPT-3 to generate marketing copy and blog posts for users.",
+      "tags": [
+        "React",
+        "FastAPI",
+        "OpenAI"
+      ],
+      "demoUrl": "#",
+      "repoUrl": "#",
+      "image": "/projects/ai.png"
+    },
+    {
+      "id": "3",
+      "title": "Task Management App",
+      "description": "Collaborative task manager with real-time updates and team workspace features.",
+      "tags": [
+        "Vue.js",
+        "Firebase",
+        "Tailwind"
+      ],
+      "demoUrl": "#",
+      "repoUrl": "#",
+      "image": "/projects/task.png"
+    },
+    {
+      "id": "4",
+      "title": "Portfolio Platform",
+      "description": "The very site you are looking at! Built with Next.js, FastAPI, and Glassmorphism design.",
+      "tags": [
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "demoUrl": "#",
+      "repoUrl": "#",
+      "image": "/projects/portfolio.png"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "1778005127459",
+      "title": "AI Boom in 2026: How Artificial Intelligence is Changing Everyday Life",
+      "excerpt": "Artificial Intelligence (AI) is no longer a futuristic concept—it’s becoming part of our everyday lives in 2026. From smart assistants to automated workflows, AI is transforming how we work, communicate, and even think.",
+      "content": "AI is Everywhere Now\n\nIn recent months, AI tools have exploded in popularity. Whether it's content creation, coding, or customer service, AI is reducing human effort and increasing efficiency.\n\nCompanies are rapidly adopting AI to:\n\nAutomate repetitive tasks\nImprove customer experience\nAnalyze massive data in seconds\n AI in Tech Industry\n\nDevelopers are now using AI tools to write code faster. Tools like AI copilots are helping programmers build applications in minutes instead of hours.\n\nStartups are also leveraging AI to:\n\nBuild SaaS products faster\nReduce operational costs\nCompete with larger companies\nAI in Daily Life\n\nYou might not notice it, but AI is already around you:\n\nSmart recommendations on apps\nVoice assistants\nPersonalized ads\nChatbots for support\n\nAI is quietly shaping your digital experience every day.",
+      "coverImage": "https://medium.com/@techinfintrix/how-ai-is-transforming-everyday-life-in-2026-what-you-need-to-know-3dbedcc82cd5",
+      "date": "2026-05-05T18:18:47.459Z"
+    }
+  ]
+}

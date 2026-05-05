@@ -14,7 +14,7 @@ interface ProjectProps {
     index: number;
 }
 
-export function ProjectCard({ title, description, tags, demoUrl, repoUrl, index }: ProjectProps) {
+export function ProjectCard({ title, description, tags, image, demoUrl, repoUrl, index }: ProjectProps) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -22,10 +22,16 @@ export function ProjectCard({ title, description, tags, demoUrl, repoUrl, index 
             transition={{ delay: index * 0.1 }}
             className="glass-card p-6 flex flex-col h-full"
         >
-            {/* Placeholder Image Area */}
-            <div className="w-full h-48 bg-slate-100 rounded-lg mb-4 flex items-center justify-center text-muted-foreground text-sm">
-                Project Image
-            </div>
+            {/* Project Image */}
+            {image ? (
+                <div className="w-full h-48 rounded-lg mb-4 overflow-hidden relative border border-slate-200">
+                    <img src={image} alt={title} className="w-full h-full object-cover transition-transform hover:scale-105 duration-500" />
+                </div>
+            ) : (
+                <div className="w-full h-48 bg-slate-100 rounded-lg mb-4 flex items-center justify-center text-muted-foreground text-sm border border-slate-200">
+                    Project Image
+                </div>
+            )}
 
             <h3 className="text-xl font-bold mb-2">{title}</h3>
             <p className="text-muted-foreground text-sm mb-4 flex-1">{description}</p>
