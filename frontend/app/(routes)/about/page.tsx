@@ -76,7 +76,7 @@ export default function AboutPage() {
                         <div className="aspect-square rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 relative">
                             {/* Profile image */}
                             <div className="absolute inset-0">
-                                <img src={aboutData?.photoUrl || "/profile.jpg"} alt="Priyanshu Raj" className="w-full h-full object-cover" />
+                                <img src={aboutData?.photoUrl || "/profile.jpeg"} alt="Priyanshu Raj" className="w-full h-full object-cover" />
                             </div>
                         </div>
 
