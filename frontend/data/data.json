@@ -66,9 +66,87 @@
         "FastAPI",
         "PostgreSQL"
       ],
-      "demoUrl": "#",
+      "demoUrl": "/",
       "repoUrl": "#",
       "image": "/projects/portfolio.png"
+    },
+    {
+      "id": "5",
+      "title": "Eraser Magic",
+      "description": "AI-powered tool to remove unwanted objects, watermarks, and backgrounds from images, PDFs, and videos seamlessly.",
+      "tags": [
+        "Next.js",
+        "Tailwind",
+        "AI"
+      ],
+      "demoUrl": "https://erasermagic.com/",
+      "repoUrl": "#",
+      "image": "/projects/erasermagic.png"
+    },
+    {
+      "id": "6",
+      "title": "My99Apps",
+      "description": "A comprehensive collection of 99+ free online tools for video, audio, PDF, and image processing with fast and secure execution.",
+      "tags": [
+        "React",
+        "Node.js",
+        "Tools"
+      ],
+      "demoUrl": "https://my99apps.com/",
+      "repoUrl": "#",
+      "image": "/projects/my99apps.png"
+    },
+    {
+      "id": "7",
+      "title": "All-in-One Downloader",
+      "description": "Versatile online tool to quickly download high-quality videos and extract audio from across various platforms effortlessly.",
+      "tags": [
+        "Next.js",
+        "Express",
+        "API"
+      ],
+      "demoUrl": "https://allinonevideodownload.com/",
+      "repoUrl": "#",
+      "image": "/projects/allinone.png"
+    },
+    {
+      "id": "8",
+      "title": "Voyage Sifter",
+      "description": "An advanced flight search platform to easily compare and book affordable round-trip and one-way flights from 500+ airlines.",
+      "tags": [
+        "React",
+        "Next.js",
+        "API"
+      ],
+      "demoUrl": "https://voyagesifter.com/",
+      "repoUrl": "#",
+      "image": "/projects/voyagesifter.png"
+    },
+    {
+      "id": "9",
+      "title": "Adhrit Technologies",
+      "description": "Corporate website focusing on IIoT, digitalization, and smart automation bridging software intelligence and industrial systems.",
+      "tags": [
+        "React",
+        "FastAPI",
+        "IIoT"
+      ],
+      "demoUrl": "https://www.adhrittechnologies.in/",
+      "repoUrl": "#",
+      "image": "/projects/adhrit.png"
+    },
+    {
+      "id": "10",
+      "title": "Vaurdin",
+      "description": "Professional web platform emphasizing refined UI/UX design with scalable backend infrastructure tailored for exceptional user experience.",
+      "tags": [
+        "Next.js",
+        "Tailwind",
+        "Design"
+      ],
+      "demoUrl": "https://www.vaurdin.in/",
+      "repoUrl": "#",
+      "image": "/projects/vaurdin.png"
     }
   ],
   "blogs": [

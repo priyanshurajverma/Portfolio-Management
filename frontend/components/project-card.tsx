@@ -24,9 +24,15 @@ export function ProjectCard({ title, description, tags, image, demoUrl, repoUrl,
         >
             {/* Project Image */}
             {image ? (
-                <div className="w-full h-48 rounded-lg mb-4 overflow-hidden relative border border-slate-200">
-                    <img src={image} alt={title} className="w-full h-full object-cover transition-transform hover:scale-105 duration-500" />
-                </div>
+                demoUrl && demoUrl !== "#" ? (
+                    <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="w-full h-48 rounded-lg mb-4 overflow-hidden relative border border-slate-200 block">
+                        <img src={image} alt={title} className="w-full h-full object-cover transition-transform hover:scale-105 duration-500" />
+                    </a>
+                ) : (
+                    <div className="w-full h-48 rounded-lg mb-4 overflow-hidden relative border border-slate-200">
+                        <img src={image} alt={title} className="w-full h-full object-cover transition-transform hover:scale-105 duration-500" />
+                    </div>
+                )
             ) : (
                 <div className="w-full h-48 bg-slate-100 rounded-lg mb-4 flex items-center justify-center text-muted-foreground text-sm border border-slate-200">
                     Project Image
