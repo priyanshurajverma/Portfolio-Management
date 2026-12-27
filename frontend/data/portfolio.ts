@@ -262,8 +262,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     kind: "Professional",
     featured: true,
     technologies: ["Next.js", "Python", "FastAPI", "PostgreSQL", "REST APIs"],
-    image: "/projects/task.png",
-    imageNote: "Representative interface preview — internal production screens are kept confidential.",
+    image: "/projects/ehs-dashboard-demo.png",
+    imageNote: "Representative UI showcase with fictional demo data — confidential company screens and figures are excluded.",
     overview:
       "A digital platform built around industrial safety management and Permit to Work (PTW) processes, replacing fragmented paper-based tracking with structured digital workflows, role-based access, and centralized reporting.",
     problemStatement:
@@ -301,6 +301,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Designing clear, uncluttered forms that work smoothly for safety teams",
       "Structuring confidential internal data cleanly without over-exposing records",
     ],
+    screenshots: [
+      {
+        src: "/projects/ehs-dashboard-demo.png",
+        alt: "EHS and Permit to Work conceptual dashboard mockup",
+        caption: "Representative EHS & Permit to Work dashboard UI created with fictional demo data (real internal company screens and figures are kept private).",
+      },
+    ],
     futureImprovements: [
       "Automated escalation reminders for overdue pending permits",
       "Digital signatures and downloadable compliance audit packets",
@@ -325,8 +332,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "QR Traceability",
       "Web Dashboards",
     ],
-    image: "/projects/ecommerce.png",
-    imageNote: "Conceptual dashboard visual — live factory machine data and client details are omitted.",
+    image: "/projects/production-monitoring.jpg",
+    imageNote: "Conceptual UI mockup using sample data — live factory machine data and client details are omitted.",
     overview:
       "An industrial digitalization solution engineered to capture real-time machine signals, validate part/process conditions, persist structured inspection records, and generate QR-linked traceability data.",
     problemStatement:
@@ -363,6 +370,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Handling intermittent hardware/network disconnects gracefully without corrupting records",
       "Ensuring deterministic ordering between PLC reads, validation checks, and database writes",
       "Keeping the operator-facing traceability interface simple and unambiguous",
+    ],
+    screenshots: [
+      {
+        src: "/projects/production-monitoring.jpg",
+        alt: "Industrial IoT and Production Monitoring conceptual dashboard",
+        caption: "Conceptual UI visual illustrating PLC gateway connectivity, hourly production output, PASS/NG breakdown, and QR traceability logs (sample data).",
+      },
     ],
     futureImprovements: [
       "Queue-based buffering (Redis) for higher-throughput machine bursts",
@@ -635,7 +649,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     kind: "Personal",
     featured: false,
     technologies: ["React.js", "Next.js", "REST APIs"],
-    image: "/projects/voyagesifter.png",
+    image: "/projects/voyagesifter.jpg",
     liveUrl: "https://voyagesifter.com/",
     overview:
       "A travel utility web platform focused on clean flight discovery and fare comparison UX.",
@@ -656,7 +670,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     screenshots: [
       {
-        src: "/projects/voyagesifter.png",
+        src: "/projects/voyagesifter.jpg",
         alt: "Voyage Sifter screenshot",
         caption: "Voyage Sifter flight search interface.",
       },
@@ -717,7 +731,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     kind: "Client / Collaboration",
     featured: false,
     technologies: ["Next.js", "Tailwind CSS", "TypeScript"],
-    image: "/projects/vaurdin.png",
+    image: "/projects/vaurdin.jpg",
     liveUrl: "https://www.vaurdin.in/",
     overview:
       "A production website crafted with structured component architecture and clean visual polish.",
@@ -738,7 +752,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     screenshots: [
       {
-        src: "/projects/vaurdin.png",
+        src: "/projects/vaurdin.jpg",
         alt: "Vaurdin website screenshot",
         caption: "Vaurdin live web platform.",
       },
