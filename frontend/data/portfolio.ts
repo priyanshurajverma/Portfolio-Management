@@ -69,6 +69,28 @@ export const EXPERIENCE: ExperienceItem[] = [
       "REST APIs",
     ],
   },
+  {
+    id: "ads-innovation",
+    company: "ADS Innovation",
+    role: "Full Stack Developer",
+    period: "June 2025 — May 31, 2026",
+    type: "Professional",
+    summary:
+      "Worked on full-stack web development, contributing to the architecture and implementation of scalable web solutions and custom web platforms (1 year).",
+    focusAreas: [
+      "Full-stack web application development",
+      "Scalable web architecture and frontend/backend implementation",
+      "Custom plugin-free WordPress theme development (contact forms, ads manager, and core features)",
+    ],
+    technologies: [
+      "React.js",
+      "Next.js",
+      "JavaScript",
+      "REST APIs",
+      "HTML5",
+      "CSS3",
+    ],
+  },
 ];
 
 export const EDUCATION: ExperienceItem[] = [

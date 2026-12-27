@@ -222,59 +222,72 @@ export default async function HomePage() {
               </Link>
             }
           />
-          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 relative">
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-border">
-              <div className="flex items-start gap-4">
-                <div className="h-11 w-11 rounded-xl bg-accent border border-primary/25 text-primary flex items-center justify-center shrink-0">
-                  <Briefcase className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-foreground">
-                    {currentExp.company}
-                  </h3>
-                  <p className="text-sm font-medium text-primary">
-                    {currentExp.role} · {currentExp.department}
-                  </p>
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground">
-                <span className="px-2.5 py-1 rounded-md bg-secondary border border-border">
-                  {currentExp.period}
-                </span>
-                {currentExp.location && (
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" /> {currentExp.location}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="pt-5 space-y-5">
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
-                {currentExp.summary}
-              </p>
-              <div className="grid sm:grid-cols-2 gap-2.5">
-                {currentExp.focusAreas.map((area) => (
-                  <div
-                    key={area}
-                    className="flex items-start gap-2.5 text-sm text-foreground"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                    <span>{area}</span>
+          <div className="space-y-6 border-l border-border pl-5 sm:pl-7">
+            {EXPERIENCE.map((exp, idx) => (
+              <div
+                key={exp.id}
+                className="relative rounded-2xl border border-border bg-surface p-6 sm:p-8"
+              >
+                <span
+                  className={`absolute -left-[26px] sm:-left-[34px] top-8 h-3 w-3 rounded-full ring-4 ring-background ${
+                    idx === 0 ? "bg-primary" : "bg-muted-foreground"
+                  }`}
+                />
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-border">
+                  <div className="flex items-start gap-4">
+                    <div className="h-11 w-11 rounded-xl bg-accent border border-primary/25 text-primary flex items-center justify-center shrink-0">
+                      <Briefcase className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-foreground">
+                        {exp.company}
+                      </h3>
+                      <p className="text-sm font-medium text-primary">
+                        {exp.role}
+                        {exp.department ? ` · ${exp.department}` : ""}
+                      </p>
+                    </div>
                   </div>
-                ))}
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground">
+                    <span className="px-2.5 py-1 rounded-md bg-secondary border border-border">
+                      {exp.period}
+                    </span>
+                    {exp.location && (
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5" /> {exp.location}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="pt-5 space-y-5">
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
+                    {exp.summary}
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-2.5">
+                    {exp.focusAreas.map((area) => (
+                      <div
+                        key={area}
+                        className="flex items-start gap-2.5 text-sm text-foreground"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                        <span>{area}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-xs font-mono px-2.5 py-1 rounded-md bg-secondary border border-border text-secondary-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2 pt-1">
-                {currentExp.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-secondary border border-border text-secondary-foreground"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </section>
       </FadeIn>
