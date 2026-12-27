@@ -1,105 +1,144 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Calendar, ArrowRight, BookOpen, Clock } from "lucide-react";
-import portfolioData from "@/data/data.json";
+import { ArrowRight, BookOpen, Calendar, Clock } from "lucide-react";
+import { PLANNED_ARTICLES, PUBLISHED_BLOGS } from "@/data/portfolio";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Engineering Blog",
+  description:
+    "Technical articles and planned engineering notes by Priyanshu Raj on FastAPI, PostgreSQL, Industrial IoT, Ubuntu deployment, and AI automation.",
+  path: "/blogs",
+});
 
 export default function BlogsPage() {
-  const [blogs, setBlogs] = useState<any[]>(portfolioData.blogs);
-
-  useEffect(() => {
-    fetch("/api/data")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.blogs) setBlogs(data.blogs);
-      })
-      .catch(() => {});
-  }, []);
-
   return (
-    <div className="max-w-5xl mx-auto py-8 sm:py-12 space-y-10">
-      <motion.header
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center max-w-2xl mx-auto space-y-3"
-      >
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e8f0fe] text-[#174ea6] border border-blue-200/80 text-xs font-mono font-medium">
-          <BookOpen className="w-3.5 h-3.5" /> Engineering Notes
-        </div>
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-          Insights &amp; <span className="google-gradient-text">Articles</span>
-        </h1>
-        <p className="text-slate-600 text-base sm:text-lg">
-          Thoughts on software architecture, full-stack engineering, and practical AI.
+    <div className="py-12 md:py-16 max-w-5xl mx-auto space-y-14">
+      <header className="space-y-3 max-w-2xl">
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary">
+          Engineering Blog
         </p>
-      </motion.header>
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
+          Articles &amp; Notes
+        </h1>
+        <p className="text-base text-muted-foreground leading-relaxed">
+          Practical writing across full-stack engineering, industrial digitalization, databases, and automation. Planned topics are clearly marked and will be published once drafted.
+        </p>
+      </header>
 
-      {blogs.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-slate-200/90">
-          <p className="text-slate-500">No articles published yet. Check back soon!</p>
-        </div>
-      ) : (
+      {/* Published Articles */}
+      <section className="space-y-6">
+        <h2 className="text-xs font-mono uppercase tracking-wider text-emerald-400">
+          Published ({PUBLISHED_BLOGS.length})
+        </h2>
         <div className="grid gap-6">
-          {blogs.map((blog, idx) => (
-            <motion.article
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.08 }}
-              key={blog.id}
-              className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden flex flex-col md:flex-row group hover:border-blue-200 hover:shadow-[0_20px_44px_-22px_rgba(26,115,232,0.18)] transition-all duration-300"
+          {PUBLISHED_BLOGS.map((post) => (
+            <article
+              key={post.slug}
+              className="surface-card overflow-hidden grid md:grid-cols-12 group"
             >
-              <Link
-                href={`/blogs/${blog.id}`}
-                className="w-full md:w-2/5 aspect-[16/10] md:aspect-auto overflow-hidden bg-slate-100 shrink-0"
-              >
-                <img
-                  src={
-                    blog.coverImage && !blog.coverImage.includes("medium.com/@")
-                      ? blog.coverImage
-                      : "/projects/ai.png"
-                  }
-                  alt={blog.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </Link>
-              <div className="p-6 sm:p-8 flex flex-col justify-center flex-1 space-y-3">
-                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {new Date(blog.date).toLocaleDateString("en-US", {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5" />
-                    {blog.readTime || "4 min read"}
-                  </span>
-                </div>
-                <Link href={`/blogs/${blog.id}`}>
-                  <h2 className="text-2xl font-bold text-slate-900 group-hover:text-[#1a73e8] transition-colors">
-                    {blog.title}
-                  </h2>
+              {post.coverImage && (
+                <Link
+                  href={`/blogs/${post.slug}`}
+                  className="md:col-span-5 aspect-[16/10] md:aspect-auto bg-secondary overflow-hidden block"
+                >
+                  <img
+                    src={post.coverImage}
+                    alt={post.title}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  />
                 </Link>
-                <p className="text-slate-600 text-sm sm:text-base line-clamp-3 leading-relaxed">
-                  {blog.excerpt}
-                </p>
-                <div className="pt-2">
-                  <Link
-                    href={`/blogs/${blog.id}`}
-                    className="inline-flex items-center text-sm font-semibold text-[#1a73e8] hover:text-[#174ea6] group-hover:gap-1.5 transition-all"
-                  >
-                    Read Article <ArrowRight className="w-4 h-4 ml-1" />
-                  </Link>
+              )}
+              <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center gap-4">
+                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground">
+                  <span className="px-2 py-0.5 rounded bg-accent text-primary border border-primary/20">
+                    {post.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5" /> {post.date}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" /> {post.readTime}
+                  </span>
                 </div>
+
+                <Link href={`/blogs/${post.slug}`}>
+                  <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    {post.title}
+                  </h3>
+                </Link>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {post.excerpt}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-secondary border border-border text-secondary-foreground"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+
+                <Link
+                  href={`/blogs/${post.slug}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary pt-1"
+                >
+                  Read Article <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
-      )}
+      </section>
+
+      {/* Planned Topics */}
+      <section className="space-y-6 pt-4 border-t border-border">
+        <div className="space-y-1">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+            Planned Topics — Not Yet Published ({PLANNED_ARTICLES.length})
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Upcoming engineering articles planned around real-world systems and workflows.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          {PLANNED_ARTICLES.map((topic) => (
+            <div
+              key={topic.title}
+              className="rounded-2xl border border-dashed border-border bg-surface/70 p-5 space-y-3"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-[11px] font-mono text-primary">
+                  {topic.category}
+                </span>
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-secondary border border-border text-muted-foreground">
+                  Planned
+                </span>
+              </div>
+              <h3 className="font-semibold text-foreground flex items-start gap-2">
+                <BookOpen className="w-4 h-4 text-muted-foreground shrink-0 mt-1" />
+                {topic.title}
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {topic.summary}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {topic.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-secondary/70 border border-border text-muted-foreground"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

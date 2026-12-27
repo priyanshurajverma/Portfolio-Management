@@ -30,6 +30,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -38,7 +41,52 @@
   --radius-sm: calc(var(--radius) - 4px);
 }
 
-:root {
+/* Default: Premium Engineering Dark Theme (Linear / Vercel / Sky-Blue) */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #080b12;
+  --foreground: #f8fafc;
+
+  --card: #0e131f;
+  --card-foreground: #f8fafc;
+
+  --popover: #0e131f;
+  --popover-foreground: #f8fafc;
+
+  --primary: #38bdf8;
+  --primary-foreground: #04111f;
+
+  --secondary: #131a29;
+  --secondary-foreground: #e2e8f0;
+
+  --muted: #131a29;
+  --muted-foreground: #94a3b8;
+
+  --accent: rgba(56, 189, 248, 0.12);
+  --accent-foreground: #7dd3fc;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(148, 163, 184, 0.16);
+  --input: rgba(148, 163, 184, 0.22);
+  --ring: #38bdf8;
+
+  --surface: #0e131f;
+  --surface-hover: #141c2c;
+
+  --grid-line: rgba(148, 163, 184, 0.045);
+  --hero-glow: rgba(56, 189, 248, 0.12);
+
+  --radius: 0.75rem;
+}
+
+/* Optional Crisp Light Theme */
+[data-theme="light"] {
+  color-scheme: light;
+
   --background: #f8fafc;
   --foreground: #0f172a;
 
@@ -48,26 +96,30 @@
   --popover: #ffffff;
   --popover-foreground: #0f172a;
 
-  --primary: #1a73e8;
+  --primary: #0284c7;
   --primary-foreground: #ffffff;
 
   --secondary: #f1f5f9;
   --secondary-foreground: #0f172a;
 
   --muted: #f1f5f9;
-  --muted-foreground: #5f6368;
+  --muted-foreground: #475569;
 
-  --accent: #e8f0fe;
-  --accent-foreground: #174ea6;
+  --accent: rgba(2, 132, 199, 0.1);
+  --accent-foreground: #0369a1;
 
-  --destructive: #d93025;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
 
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --ring: #1a73e8;
+  --border: rgba(15, 23, 42, 0.1);
+  --input: rgba(15, 23, 42, 0.16);
+  --ring: #0284c7;
 
-  --radius: 0.75rem;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --hero-glow: rgba(2, 132, 199, 0.1);
 }
 
 @layer base {
@@ -85,61 +137,43 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   ::selection {
-    background-color: #d2e3fc;
-    color: #174ea6;
+    background-color: rgba(56, 189, 248, 0.28);
+    color: var(--foreground);
   }
 }
 
 @utility bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-@utility bg-dot-pattern {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-@utility glass {
-  background-color: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -8px rgba(15, 23, 42, 0.06);
-}
-
-@utility glass-card {
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(226, 232, 240, 0.95);
-  border-radius: 1.25rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-  transition:
-    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+@utility surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 
   &:hover {
-    background-color: #ffffff;
-    border-color: rgba(26, 115, 232, 0.28);
-    box-shadow:
-      0 4px 12px -2px rgba(15, 23, 42, 0.05),
-      0 20px 40px -16px rgba(26, 115, 232, 0.14);
-    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.35);
+    background-color: var(--surface-hover);
   }
 }
 
-@utility google-gradient-text {
-  background-image: linear-gradient(120deg, #0f172a 0%, #1a73e8 55%, #0f172a 100%);
+@utility glass {
+  background-color: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+@utility text-gradient-sky {
+  background-image: linear-gradient(120deg, var(--foreground) 0%, #38bdf8 55%, #7dd3fc 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -149,36 +183,29 @@
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes subtle-shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(200%);
-  }
+/* Ensure prose adapts nicely to both dark and light modes */
+[data-theme="dark"] .prose-theme {
+  color: #cbd5e1;
 }
-
-.skill-shimmer {
-  position: relative;
-  overflow: hidden;
+[data-theme="dark"] .prose-theme h1,
+[data-theme="dark"] .prose-theme h2,
+[data-theme="dark"] .prose-theme h3,
+[data-theme="dark"] .prose-theme h4,
+[data-theme="dark"] .prose-theme strong {
+  color: #f8fafc;
 }
-
-.skill-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.45),
-    transparent
-  );
-  animation: subtle-shimmer 2.8s ease-in-out infinite;
+[data-theme="dark"] .prose-theme a {
+  color: #38bdf8;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .skill-shimmer::after {
-    animation: none;
-  }
+[data-theme="dark"] .prose-theme code {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.1);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.375rem;
+}
+[data-theme="light"] .prose-theme {
+  color: #334155;
+}
+[data-theme="light"] .prose-theme a {
+  color: #0284c7;
 }

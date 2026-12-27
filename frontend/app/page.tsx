@@ -1,366 +1,513 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Code2,
+  BookOpen,
+  Briefcase,
+  Calendar,
+  Clock,
+  Compass,
   Download,
   Github,
-  Layers,
   Linkedin,
   Mail,
-  Rocket,
-  Sparkles,
-  Terminal,
-  Zap,
+  MapPin,
 } from "lucide-react";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { ProjectCard, type ProjectItem } from "@/components/project-card";
-import { SkillsShowcase, type SkillCategory } from "@/components/skills-showcase";
-import portfolioData from "@/data/data.json";
+import {
+  CURRENTLY_EXPLORING,
+  ENGINEERING_APPROACH,
+  EXPERIENCE,
+  PLANNED_ARTICLES,
+  PROFILE,
+  PROJECTS,
+  PUBLISHED_BLOGS,
+  SKILL_GROUPS,
+} from "@/data/portfolio";
+import { getGitHubData } from "@/lib/github";
+import { SITE_URL } from "@/lib/seo";
+import { FadeIn, SectionHeader } from "@/components/motion-primitives";
+import { ProjectCard } from "@/components/project-card";
+import { SkillsSection } from "@/components/skills-section";
+import { GitHubSection } from "@/components/github-section";
 
-const metrics = [
-  { label: "Shipped & Active Projects", value: "10+", sub: "Full-stack & AI utilities", icon: Layers },
-  { label: "Live Production Apps", value: "6", sub: "Serving real users online", icon: Rocket },
-  { label: "Core Tech Stack", value: "16+", sub: "Frontend, APIs, SQL, Cloud", icon: Code2 },
-  { label: "Diploma Academic Score", value: "8.9", sub: "CGPA (CSE, 2025)", icon: Zap },
-];
+export const revalidate = 3600;
 
-const codeLines = [
-  { num: "01", text: <><span className="text-indigo-600">export const</span> <span className="text-slate-900">engineer</span> = {"{"}</> },
-  { num: "02", text: <>&nbsp;&nbsp;name: <span className="text-emerald-700">&quot;Priyanshu Raj&quot;</span>,</> },
-  { num: "03", text: <>&nbsp;&nbsp;role: <span className="text-emerald-700">&quot;Full Stack Software Engineer&quot;</span>,</> },
-  { num: "04", text: <>&nbsp;&nbsp;focus: [</> },
-  { num: "05", text: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#1a73e8]">&quot;Next.js&quot;</span>, <span className="text-[#1a73e8]">&quot;TypeScript&quot;</span>,</> },
-  { num: "06", text: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#1a73e8]">&quot;FastAPI&quot;</span>, <span className="text-[#1a73e8]">&quot;MySQL / PostgreSQL&quot;</span></> },
-  { num: "07", text: <>&nbsp;&nbsp;],</> },
-  { num: "08", text: <>&nbsp;&nbsp;building: <span className="text-amber-700">&quot;Warehouse Management System&quot;</span>,</> },
-  { num: "09", text: <>&nbsp;&nbsp;openToWork: <span className="text-indigo-600">true</span></> },
-  { num: "10", text: <>{"}"};</> },
-];
+export default async function HomePage() {
+  const github = await getGitHubData();
+  const featuredProjects = PROJECTS.filter((p) => p.featured);
+  const currentExp = EXPERIENCE[0];
 
-export default function Home() {
-  const [projects, setProjects] = useState<ProjectItem[]>(portfolioData.projects as ProjectItem[]);
-  const [skills, setSkills] = useState<SkillCategory[]>(portfolioData.skills as SkillCategory[]);
-
-  useEffect(() => {
-    fetch("/api/data")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.projects) setProjects(data.projects);
-        if (data?.skills) setSkills(data.skills);
-      })
-      .catch(() => {});
-  }, []);
-
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 6);
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: PROFILE.name,
+    url: SITE_URL,
+    jobTitle: "Software Developer",
+    worksFor: {
+      "@type": "Organization",
+      name: currentExp.company,
+    },
+    sameAs: [PROFILE.githubUrl, PROFILE.linkedinUrl],
+    email: `mailto:${PROFILE.email}`,
+  };
 
   return (
-    <div className="flex flex-col gap-24 md:gap-28 pb-10">
-      {/* Hero Section */}
-      <section className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center pt-6 md:pt-10">
-        {/* Left Copy */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7 space-y-6"
-        >
-          {/* Status badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-xs text-xs font-medium text-slate-700">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0f9d58] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0f9d58]" />
-            </span>
-            <span>Open to Full Stack &amp; SWE Opportunities</span>
-            <span className="text-slate-300">•</span>
-            <span className="font-mono text-[#1a73e8]">2026</span>
+    <div className="space-y-24 md:space-y-32 py-10 md:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
+
+      {/* B. Hero Section */}
+      <section className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-4 md:pt-8">
+        <div className="lg:col-span-8 space-y-6">
+          <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-accent border border-primary/25 text-xs font-mono text-primary">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            <span>Software Developer · Digitalization @ PPAP Automotive</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-slate-900">
-            Building scalable{" "}
-            <span className="google-gradient-text">web platforms</span> &amp;
-            clean systems.
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight leading-[1.06] text-foreground">
+            Building Intelligent Software.{" "}
+            <span className="text-gradient-sky">
+              Connecting Technology With Reality.
+            </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-            Hi, I&apos;m <strong className="font-semibold text-slate-900">Priyanshu Raj</strong> — a
-            Full Stack Software Engineer turning complex business workflows into fast,
-            reliable products with{" "}
-            <span className="font-mono text-[15px] text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded-md">
-              Next.js
-            </span>
-            ,{" "}
-            <span className="font-mono text-[15px] text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded-md">
-              FastAPI
-            </span>
-            , and relational SQL databases.
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+            {PROFILE.heroSubheadline}
           </p>
 
-          {/* CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button size="lg" className="rounded-full px-6 shadow-sm" asChild>
-              <Link href="/projects">
-                Explore Projects <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="rounded-full px-6 bg-white hover:bg-slate-50"
-              asChild
+          <p className="text-sm sm:text-[15px] text-muted-foreground/90 max-w-2xl leading-relaxed">
+            {PROFILE.intro}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
             >
-              <a href="/resume.pdf" download="Priyanshu_Raj_Resume.pdf">
-                <Download className="mr-2 h-4 w-4" /> Download Resume
-              </a>
-            </Button>
-            <Button
-              variant="ghost"
-              size="lg"
-              className="rounded-full px-5 text-slate-700"
-              asChild
+              View Projects <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={PROFILE.resumeUrl}
+              download="Priyanshu_Raj_Resume.pdf"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold border border-border bg-surface hover:border-primary/40 text-foreground transition-colors"
             >
-              <Link href="/contact">Contact Me</Link>
-            </Button>
+              <Download className="w-4 h-4" /> Download Resume
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Contact Me
+            </Link>
           </div>
 
-          {/* Social Row */}
-          <div className="flex items-center gap-3 pt-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
-              Connect
-            </span>
-            <div className="h-px w-6 bg-slate-200" />
+          <div className="flex items-center gap-3 pt-2">
             <a
-              href="https://github.com/priyanshurajverma?tab=repositories"
+              href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="p-2.5 rounded-full bg-white border border-slate-200/90 text-slate-700 hover:text-slate-900 hover:border-slate-300 hover:-translate-y-0.5 transition-all shadow-xs"
+              className="h-9 w-9 rounded-lg border border-border bg-surface flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
             >
-              <Github className="h-4 w-4" />
+              <Github className="w-4 h-4" />
             </a>
             <a
-              href="https://www.linkedin.com/in/priyanshu-raj-ba9828291/"
+              href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="p-2.5 rounded-full bg-white border border-slate-200/90 text-slate-700 hover:text-[#1a73e8] hover:border-blue-200 hover:-translate-y-0.5 transition-all shadow-xs"
+              className="h-9 w-9 rounded-lg border border-border bg-surface flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
             >
-              <Linkedin className="h-4 w-4" />
+              <Linkedin className="w-4 h-4" />
             </a>
             <a
-              href="mailto:rajpriyanshu07sep@gmail.com"
-              aria-label="Email Priyanshu"
-              className="p-2.5 rounded-full bg-white border border-slate-200/90 text-slate-700 hover:text-[#1a73e8] hover:border-blue-200 hover:-translate-y-0.5 transition-all shadow-xs"
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email Priyanshu Raj"
+              className="h-9 w-9 rounded-lg border border-border bg-surface flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
             >
-              <Mail className="h-4 w-4" />
+              <Mail className="w-4 h-4" />
             </a>
+            <span className="text-xs font-mono text-muted-foreground ml-1">
+              {PROFILE.location}
+            </span>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Right Interactive IDE Profile Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 relative"
-        >
-          {/* Floating subtle badge top-right */}
-          <motion.div
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-            className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-slate-200/90 shadow-lg shadow-slate-200/60 absolute -top-4 -right-3 z-20 text-xs font-medium text-slate-800"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#1a73e8]" />
-            <span>6 Live Production Apps</span>
-          </motion.div>
+        {/* Authentic Profile Frame */}
+        <div className="lg:col-span-4 flex justify-start lg:justify-end">
+          <div className="w-full max-w-[320px] rounded-2xl border border-border bg-surface p-3 space-y-3">
+            <div className="aspect-[4/4.2] rounded-xl overflow-hidden bg-secondary border border-border">
+              <img
+                src={PROFILE.photoUrl}
+                alt="Priyanshu Raj"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div className="px-1.5 pb-1 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold text-foreground">
+                  {PROFILE.name}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Full-Stack · IIoT · AI
+                </p>
+              </div>
+              <Link
+                href="/experience"
+                className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-accent text-primary border border-primary/20 hover:opacity-85 transition-opacity shrink-0"
+              >
+                PPAP · 2026
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div className="rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.16)] overflow-hidden">
-            {/* Window Header */}
-            <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-b border-slate-200/80">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+      {/* C. About Me */}
+      <FadeIn>
+        <section id="about" className="scroll-mt-24">
+          <SectionHeader
+            eyebrow="About"
+            title="Engineering systems that solve real problems"
+            action={
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:opacity-80"
+              >
+                More about me <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            }
+          />
+          <div className="grid lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-7 rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              {PROFILE.aboutParagraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+            <div className="lg:col-span-5 rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-4">
+              <h3 className="text-sm font-mono uppercase tracking-wider text-primary">
+                Core Engineering Interests
+              </h3>
+              <ul className="space-y-2.5">
+                {PROFILE.interests.map((interest) => (
+                  <li
+                    key={interest}
+                    className="flex items-start gap-2.5 text-sm text-foreground"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                    <span>{interest}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      </FadeIn>
+
+      {/* D. Experience Timeline */}
+      <FadeIn>
+        <section id="experience" className="scroll-mt-24">
+          <SectionHeader
+            eyebrow="Experience"
+            title="Professional Timeline"
+            description="Clearly separated from personal and independent projects."
+            action={
+              <Link
+                href="/experience"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:opacity-80"
+              >
+                Full timeline <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            }
+          />
+          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 relative">
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-border">
+              <div className="flex items-start gap-4">
+                <div className="h-11 w-11 rounded-xl bg-accent border border-primary/25 text-primary flex items-center justify-center shrink-0">
+                  <Briefcase className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-foreground">
+                    {currentExp.company}
+                  </h3>
+                  <p className="text-sm font-medium text-primary">
+                    {currentExp.role} · {currentExp.department}
+                  </p>
+                </div>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
-                <Terminal className="w-3 h-3" /> profile.config.ts
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground">
+                <span className="px-2.5 py-1 rounded-md bg-secondary border border-border">
+                  {currentExp.period}
+                </span>
+                {currentExp.location && (
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" /> {currentExp.location}
+                  </span>
+                )}
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-[#174ea6] border border-blue-200/70">
-                TS
-              </span>
             </div>
 
-            {/* Code Lines */}
-            <div className="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-6 overflow-x-auto bg-white">
-              {codeLines.map((line, i) => (
-                <motion.div
-                  key={line.num}
-                  initial={{ opacity: 0, x: -6 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.25 + i * 0.045, duration: 0.3 }}
-                  className="flex gap-4 hover:bg-slate-50/90 -mx-2 px-2 rounded"
-                >
-                  <span className="text-slate-300 select-none tabular-nums w-5 shrink-0">
-                    {line.num}
+            <div className="pt-5 space-y-5">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
+                {currentExp.summary}
+              </p>
+              <div className="grid sm:grid-cols-2 gap-2.5">
+                {currentExp.focusAreas.map((area) => (
+                  <div
+                    key={area}
+                    className="flex items-start gap-2.5 text-sm text-foreground"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                    <span>{area}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {currentExp.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-secondary border border-border text-secondary-foreground"
+                  >
+                    {tech}
                   </span>
-                  <span className="text-slate-700 whitespace-nowrap">{line.text}</span>
-                </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </FadeIn>
+
+      {/* E. Featured Projects */}
+      <FadeIn>
+        <section id="projects" className="scroll-mt-24">
+          <SectionHeader
+            eyebrow="Selected Work"
+            title="Featured Projects"
+            description="Professional digitalization work, web platforms, and experimental AI builds. Open any project for its architecture and case study."
+            action={
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-border bg-surface hover:border-primary/40 text-foreground transition-colors"
+              >
+                All {PROJECTS.length} Projects <ArrowRight className="w-4 h-4" />
+              </Link>
+            }
+          />
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </section>
+      </FadeIn>
+
+      {/* F. Technical Expertise */}
+      <FadeIn>
+        <section id="skills" className="scroll-mt-24">
+          <SectionHeader
+            eyebrow="Technical Expertise"
+            title="Tools & Technologies"
+            description="Grouped by engineering domain — no arbitrary proficiency percentages."
+            action={
+              <Link
+                href="/skills"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:opacity-80"
+              >
+                View skills page <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            }
+          />
+          <SkillsSection groups={SKILL_GROUPS} />
+        </section>
+      </FadeIn>
+
+      {/* G. Engineering Approach */}
+      <FadeIn>
+        <section id="approach" className="scroll-mt-24">
+          <SectionHeader
+            eyebrow="Engineering Approach"
+            title="How I build software"
+            description="A structured workflow from requirement discovery to production monitoring."
+          />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {ENGINEERING_APPROACH.map((item) => (
+              <div
+                key={item.step}
+                className="surface-card p-6 space-y-3"
+              >
+                <span className="font-mono text-xs font-semibold text-primary px-2 py-0.5 rounded bg-accent border border-primary/20 inline-block">
+                  {item.step}
+                </span>
+                <h3 className="text-base font-bold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </FadeIn>
+
+      {/* H. GitHub Integration */}
+      <FadeIn>
+        <section id="github" className="scroll-mt-24">
+          <SectionHeader
+            eyebrow="Open Source & Code"
+            title="GitHub Activity"
+            description="Public repositories fetched server-side from the GitHub API."
+          />
+          <GitHubSection
+            profile={github.profile}
+            repos={github.repos}
+            topLanguages={github.topLanguages}
+            error={github.error}
+          />
+        </section>
+      </FadeIn>
+
+      {/* I. Engineering Blog */}
+      <FadeIn>
+        <section id="blog" className="scroll-mt-24">
+          <SectionHeader
+            eyebrow="Engineering Blog"
+            title="Writing & Planned Topics"
+            description="Published articles alongside upcoming technical posts — planned drafts are clearly marked until written."
+            action={
+              <Link
+                href="/blogs"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:opacity-80"
+              >
+                View all <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            }
+          />
+
+          <div className="grid lg:grid-cols-12 gap-6">
+            {/* Published */}
+            <div className="lg:col-span-6 space-y-4">
+              <p className="text-xs font-mono uppercase tracking-wider text-emerald-400">
+                Published
+              </p>
+              {PUBLISHED_BLOGS.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blogs/${post.slug}`}
+                  className="surface-card p-6 block space-y-3 group"
+                >
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground font-mono">
+                    <span className="px-2 py-0.5 rounded bg-accent text-primary border border-primary/20">
+                      {post.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="w-3 h-3" /> {post.date}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3 h-3" /> {post.readTime}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                    {post.excerpt}
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                    Read Article <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
               ))}
             </div>
 
-            {/* Footer status bar */}
-            <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-mono text-slate-500">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0f9d58]" />
-                main • Ready
-              </span>
-              <span>B.Tech CSE · MDU</span>
+            {/* Planned Topics */}
+            <div className="lg:col-span-6 space-y-4">
+              <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                Planned Topics (Not Yet Published)
+              </p>
+              <div className="rounded-2xl border border-border bg-surface divide-y divide-border">
+                {PLANNED_ARTICLES.slice(0, 4).map((topic) => (
+                  <div key={topic.title} className="p-4 flex items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <p className="text-sm font-semibold text-foreground flex items-center gap-2">
+                        <BookOpen className="w-3.5 h-3.5 text-primary shrink-0" />
+                        {topic.title}
+                      </p>
+                      <p className="text-xs text-muted-foreground">{topic.category}</p>
+                    </div>
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-secondary border border-border text-muted-foreground shrink-0">
+                      Planned
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
+        </section>
+      </FadeIn>
 
-          {/* Floating bottom-left pill */}
-          <motion.div
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-            className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-slate-200/90 shadow-lg shadow-slate-200/60 absolute -bottom-4 -left-4 z-20 text-xs font-medium text-slate-800"
-          >
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            <span>Building: WMS Platform</span>
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* Impact Metrics Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {metrics.map((m, idx) => {
-          const Icon = m.icon;
-          return (
-            <motion.div
-              key={m.label}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ delay: idx * 0.06, duration: 0.4 }}
-              className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 hover:border-blue-200 hover:shadow-md hover:shadow-blue-100/40 transition-all"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums">
-                  {m.value}
-                </span>
-                <div className="p-2 rounded-xl bg-blue-50 text-[#1a73e8] border border-blue-100">
-                  <Icon className="w-4 h-4" />
+      {/* J. Currently Exploring */}
+      <FadeIn>
+        <section id="exploring" className="scroll-mt-24">
+          <SectionHeader
+            eyebrow="Continuous Growth"
+            title="Currently Exploring"
+            description="Areas I am actively studying and sharpening to become a stronger software engineer."
+          />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CURRENTLY_EXPLORING.map((item) => (
+              <div key={item.title} className="surface-card p-5 space-y-2">
+                <div className="flex items-center gap-2 text-primary">
+                  <Compass className="w-4 h-4 shrink-0" />
+                  <h3 className="text-sm font-semibold text-foreground">
+                    {item.title}
+                  </h3>
                 </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  {item.detail}
+                </p>
               </div>
-              <p className="text-sm font-semibold text-slate-900">{m.label}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{m.sub}</p>
-            </motion.div>
-          );
-        })}
-      </section>
+            ))}
+          </div>
+        </section>
+      </FadeIn>
 
-      {/* Featured Projects */}
-      <section className="space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <span className="text-xs font-mono font-medium uppercase tracking-wider text-[#1a73e8]">
-              Selected Work
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              Featured Projects
+      {/* K. Contact CTA */}
+      <FadeIn>
+        <section className="rounded-2xl border border-primary/25 bg-surface p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative overflow-hidden">
+          <div
+            className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full blur-3xl opacity-70"
+            style={{ background: "radial-gradient(circle, var(--hero-glow) 0%, transparent 70%)" }}
+          />
+          <div className="space-y-3 max-w-xl relative z-10">
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary">
+              Get in Touch
+            </p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+              Open to engineering roles, collaborations, and practical software builds.
             </h2>
-            <p className="text-slate-600 max-w-xl text-sm sm:text-base">
-              Real production platforms, AI tools, and active systems engineering builds.
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Reach out directly via email or send a message through the contact form.
             </p>
           </div>
-          <Button variant="outline" className="rounded-full bg-white self-start sm:self-auto" asChild>
-            <Link href="/projects">
-              View All {projects.length} Projects <ArrowUpRight className="ml-1.5 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id || project.title}
-              {...project}
-              index={index}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Technical Skills Preview */}
-      <section className="space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <span className="text-xs font-mono font-medium uppercase tracking-wider text-[#1a73e8]">
-              Engineering Capabilities
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              Technical Skills
-            </h2>
-            <p className="text-slate-600 max-w-xl text-sm sm:text-base">
-              Structured across frontend systems, API engineering, data modeling, and deployment tooling.
-            </p>
-          </div>
-          <Button variant="outline" className="rounded-full bg-white self-start sm:self-auto" asChild>
-            <Link href="/skills">
-              Full Skill Matrix <ArrowUpRight className="ml-1.5 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-
-        <SkillsShowcase skills={skills} compact />
-      </section>
-
-      {/* CTA Banner */}
-      <motion.section
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.45 }}
-        className="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-8 sm:p-12 md:p-14"
-      >
-        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#1a73e8]/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#0f9d58]/20 blur-3xl" />
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="space-y-3 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-blue-300">
-              <Sparkles className="w-3.5 h-3.5" /> Let&apos;s build something great
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
-              Looking for a developer who ships end-to-end?
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Available for full-stack software engineering internships, freelance web platforms, and collaborative product builds.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Button
-              size="lg"
-              className="rounded-full bg-white text-slate-900 hover:bg-slate-100 px-6"
-              asChild
+          <div className="flex flex-wrap gap-3 relative z-10 shrink-0">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
             >
-              <Link href="/contact">
-                Get in Touch <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="rounded-full border-slate-700 bg-transparent text-white hover:bg-slate-800 hover:text-white px-6"
-              asChild
+              Contact Form <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold border border-border bg-secondary hover:border-primary/40 text-foreground transition-colors"
             >
-              <Link href="/resume">View Resume</Link>
-            </Button>
+              <Mail className="w-4 h-4" /> Email Me
+            </a>
           </div>
-        </div>
-      </motion.section>
+        </section>
+      </FadeIn>
     </div>
   );
 }

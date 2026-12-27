@@ -14,20 +14,19 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
   try {
-    const { name, email, contactNumber, message } = await req.json();
+    const body = await req.json();
+    const { name, email, subject, contactNumber, message } = body ?? {};
 
     if (
       typeof name !== "string" ||
       typeof email !== "string" ||
-      typeof contactNumber !== "string" ||
       typeof message !== "string" ||
       !name.trim() ||
       !email.trim() ||
-      !contactNumber.trim() ||
       !message.trim()
     ) {
       return NextResponse.json(
-        { error: "Name, email, contact number, and message are required." },
+        { error: "Name, email, and message are required." },
         { status: 400 }
       );
     }
@@ -39,9 +38,22 @@ export async function POST(req: Request) {
       );
     }
 
+    const cleanSubject =
+      typeof subject === "string" && subject.trim()
+        ? subject.trim()
+        : `Portfolio Inquiry from ${name.trim()}`;
+
+    const cleanPhone =
+      typeof contactNumber === "string" && contactNumber.trim()
+        ? contactNumber.trim()
+        : "";
+
     if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
       return NextResponse.json(
-        { error: "Email service is not configured yet. Please email directly." },
+        {
+          error:
+            "Email service is not configured yet (SMTP_* env vars missing). Please email rajpriyanshu07sep@gmail.com directly.",
+        },
         { status: 503 }
       );
     }
@@ -58,33 +70,35 @@ export async function POST(req: Request) {
 
     const safeName = escapeHtml(name.trim());
     const safeEmail = escapeHtml(email.trim());
-    const safePhone = escapeHtml(contactNumber.trim());
+    const safeSubject = escapeHtml(cleanSubject);
+    const safePhone = cleanPhone ? escapeHtml(cleanPhone) : "";
     const safeMessage = escapeHtml(message.trim()).replace(/\n/g, "<br>");
 
     await transporter.sendMail({
       from: process.env.SMTP_USER,
       to: process.env.EMAIL_TO || process.env.SMTP_USER,
       replyTo: email.trim(),
-      subject: `New Portfolio Inquiry from ${name.trim()}`,
-      text: `Name: ${name.trim()}\nEmail: ${email.trim()}\nContact Number: ${contactNumber.trim()}\n\nMessage:\n${message.trim()}`,
+      subject: `[Portfolio] ${cleanSubject}`,
+      text: `Name: ${name.trim()}\nEmail: ${email.trim()}\n${cleanPhone ? `Phone: ${cleanPhone}\n` : ""}Subject: ${cleanSubject}\n\nMessage:\n${message.trim()}`,
       html: `
-        <h3>New Contact Request</h3>
+        <h3>New Portfolio Contact Message</h3>
         <p><strong>Name:</strong> ${safeName}</p>
         <p><strong>Email:</strong> ${safeEmail}</p>
-        <p><strong>Contact Number:</strong> ${safePhone}</p>
+        ${safePhone ? `<p><strong>Phone:</strong> ${safePhone}</p>` : ""}
+        <p><strong>Subject:</strong> ${safeSubject}</p>
         <p><strong>Message:</strong></p>
         <p>${safeMessage}</p>
       `,
     });
 
     return NextResponse.json(
-      { message: "Email sent successfully" },
+      { message: "Email sent successfully." },
       { status: 200 }
     );
   } catch (error) {
     console.error("Error sending email:", error);
     return NextResponse.json(
-      { error: "Failed to send email" },
+      { error: "Failed to send email. Please try again later." },
       { status: 500 }
     );
   }

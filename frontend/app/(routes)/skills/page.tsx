@@ -1,51 +1,55 @@
-"use client";
+import { SKILL_GROUPS, CURRENTLY_EXPLORING } from "@/data/portfolio";
+import { SkillsSection } from "@/components/skills-section";
+import { buildMetadata } from "@/lib/seo";
+import { Compass } from "lucide-react";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Code2 } from "lucide-react";
-import { useAnalytics } from "@/hooks/useAnalytics";
-import { SkillsShowcase, type SkillCategory } from "@/components/skills-showcase";
-import portfolioData from "@/data/data.json";
+export const metadata = buildMetadata({
+  title: "Technical Skills",
+  description:
+    "Technical expertise of Priyanshu Raj across Frontend, Backend, Databases, AI & Automation, Industrial Digitalization, and DevOps.",
+  path: "/skills",
+});
 
 export default function SkillsPage() {
-  useAnalytics();
-
-  const [skills, setSkills] = useState<SkillCategory[]>(
-    portfolioData.skills as SkillCategory[]
-  );
-
-  useEffect(() => {
-    fetch("/api/data")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.skills && Array.isArray(data.skills)) {
-          setSkills(data.skills);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
   return (
-    <div className="max-w-6xl mx-auto py-8 sm:py-12 space-y-10">
-      {/* Header */}
-      <motion.header
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="text-center max-w-2xl mx-auto space-y-3"
-      >
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e8f0fe] text-[#174ea6] border border-blue-200/80 text-xs font-mono font-medium">
-          <Code2 className="w-3.5 h-3.5" /> Technical Capabilities
-        </div>
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-          Technical <span className="google-gradient-text">Skills</span>
-        </h1>
-        <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-          An engineering-first breakdown of the technologies I use to design, build, and ship production web platforms — mapped directly to real projects.
+    <div className="py-12 md:py-16 space-y-14">
+      <header className="space-y-3 max-w-2xl">
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary">
+          Technical Expertise
         </p>
-      </motion.header>
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
+          Skills &amp; Technologies
+        </h1>
+        <p className="text-base text-muted-foreground leading-relaxed">
+          Technologies I work with across web platforms, backend APIs, databases, AI automation, industrial digitalization, and Linux server deployment — organized cleanly without fabricated percentages.
+        </p>
+      </header>
 
-      <SkillsShowcase skills={skills} />
+      <SkillsSection groups={SKILL_GROUPS} />
+
+      <section className="space-y-6 pt-4 border-t border-border">
+        <div className="space-y-1">
+          <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary">
+            Currently Exploring
+          </p>
+          <h2 className="text-2xl font-bold text-foreground">
+            Active Learning Focus
+          </h2>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {CURRENTLY_EXPLORING.map((item) => (
+            <div key={item.title} className="surface-card p-5 space-y-2">
+              <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+                <Compass className="w-4 h-4 text-primary shrink-0" />
+                {item.title}
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {item.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

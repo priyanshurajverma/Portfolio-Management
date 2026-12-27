@@ -1,106 +1,109 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, ExternalLink } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import portfolioData from "@/data/data.json";
-import { Button } from "@/components/ui/button";
+import { getPublishedBlogBySlug, PUBLISHED_BLOGS } from "@/data/portfolio";
+import { buildMetadata } from "@/lib/seo";
 
-export default function BlogPostPage() {
-  const { id } = useParams();
-  const router = useRouter();
-  const [blog, setBlog] = useState<any>(
-    () => portfolioData.blogs.find((b: any) => b.id === id) || null
-  );
-  const [checked, setChecked] = useState(Boolean(blog));
+export const dynamicParams = false;
 
-  useEffect(() => {
-    fetch("/api/data")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.blogs) {
-          const found = data.blogs.find((b: any) => b.id === id);
-          if (found) setBlog(found);
-          else router.push("/blogs");
-        }
-        setChecked(true);
-      })
-      .catch(() => setChecked(true));
-  }, [id, router]);
+export function generateStaticParams() {
+  return PUBLISHED_BLOGS.map((p) => ({ id: p.slug }));
+}
 
-  if (!checked && !blog) {
-    return (
-      <div className="flex justify-center py-20">
-        <div className="w-8 h-8 rounded-full border-4 border-[#1a73e8] border-t-transparent animate-spin" />
-      </div>
-    );
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const post = getPublishedBlogBySlug(id);
+  if (!post) {
+    return buildMetadata({
+      title: "Article Not Found",
+      description: "The requested blog article could not be found.",
+      path: `/blogs/${id}`,
+    });
   }
-  if (!blog) return null;
+  return buildMetadata({
+    title: post.title,
+    description: post.excerpt,
+    path: `/blogs/${post.slug}`,
+  });
+}
 
-  const coverSrc =
-    blog.coverImage && !blog.coverImage.includes("medium.com/@")
-      ? blog.coverImage
-      : "/projects/ai.png";
+export default async function BlogDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const post = getPublishedBlogBySlug(id);
+  if (!post) notFound();
 
   return (
-    <article className="max-w-3xl mx-auto py-8 sm:py-12">
+    <article className="py-10 md:py-14 max-w-3xl mx-auto space-y-10">
       <Link
         href="/blogs"
-        className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-900 mb-8 transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
       >
-        <ArrowLeft className="w-4 h-4 mr-2" /> Back to all articles
+        <ArrowLeft className="w-4 h-4" /> Back to Engineering Blog
       </Link>
 
-      <header className="mb-10 text-center space-y-4">
-        <div className="flex justify-center flex-wrap items-center gap-4 text-xs text-slate-500">
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5" />
-            <time dateTime={blog.date}>
-              {new Date(blog.date).toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-              })}
-            </time>
+      <header className="space-y-4">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground">
+          <span className="px-2.5 py-0.5 rounded bg-accent text-primary border border-primary/20">
+            {post.category}
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5" />
-            {blog.readTime || "4 min read"}
+          <span className="inline-flex items-center gap-1">
+            <Calendar className="w-3.5 h-3.5" /> {post.date}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Clock className="w-3.5 h-3.5" /> {post.readTime}
           </span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
-          {blog.title}
+
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
+          {post.title}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          {blog.excerpt}
+        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+          {post.excerpt}
         </p>
-        {blog.externalUrl && (
-          <div className="pt-2">
-            <Button variant="outline" size="sm" className="rounded-full" asChild>
-              <a
-                href={blog.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Also on Medium <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
-              </a>
-            </Button>
-          </div>
-        )}
+
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          {post.tags.map((tag) => (
+            <span
+              key={tag}
+              className="text-xs font-mono px-2.5 py-0.5 rounded bg-secondary border border-border text-secondary-foreground"
+            >
+              #{tag}
+            </span>
+          ))}
+          {post.externalUrl && (
+            <a
+              href={post.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline ml-auto"
+            >
+              Also on Medium <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+        </div>
       </header>
 
-      <div className="w-full aspect-[16/9] rounded-3xl overflow-hidden mb-10 border border-slate-200 shadow-sm bg-slate-100">
-        <img
-          src={coverSrc}
-          alt={blog.title}
-          className="w-full h-full object-cover"
-        />
-      </div>
+      {post.coverImage && (
+        <div className="rounded-2xl border border-border overflow-hidden aspect-[16/9] bg-secondary">
+          <img
+            src={post.coverImage}
+            alt={post.title}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      )}
 
-      <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 prose prose-lg prose-slate max-w-none">
-        <ReactMarkdown>{blog.content}</ReactMarkdown>
+      <div className="rounded-2xl border border-border bg-surface p-6 sm:p-10 prose prose-lg prose-theme max-w-none">
+        <ReactMarkdown>{post.content}</ReactMarkdown>
       </div>
     </article>
   );

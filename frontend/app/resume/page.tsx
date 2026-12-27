@@ -1,68 +1,69 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
 import { Download, ExternalLink, FileText, Printer } from "lucide-react";
-import { motion } from "framer-motion";
+import { PROFILE } from "@/data/portfolio";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Resume",
+  description: "Preview and download Priyanshu Raj's Software Developer resume PDF.",
+  path: "/resume",
+});
 
 export default function ResumePage() {
   return (
-    <div className="max-w-5xl mx-auto py-8 sm:py-12 space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xs"
-      >
+    <div className="py-12 md:py-16 max-w-5xl mx-auto space-y-8">
+      <header className="rounded-2xl border border-border bg-surface p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex items-start gap-4">
-          <div className="h-12 w-12 rounded-2xl bg-[#e8f0fe] text-[#1a73e8] border border-blue-200/80 flex items-center justify-center shrink-0">
+          <div className="h-12 w-12 rounded-xl bg-accent border border-primary/20 text-primary flex items-center justify-center shrink-0">
             <FileText className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-              Curriculum Vitae / Resume
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
+              Resume / CV
             </h1>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Preview below, download the PDF copy, or open the print-friendly web version.
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-2.5 shrink-0">
-          <Button className="rounded-full" asChild>
-            <a href="/resume.pdf" download="Priyanshu_Raj_Resume.pdf">
-              <Download className="mr-2 h-4 w-4" /> Download PDF
-            </a>
-          </Button>
-          <Button variant="outline" className="rounded-full" asChild>
-            <a href="/resume.html" target="_blank" rel="noopener noreferrer">
-              <Printer className="mr-2 h-4 w-4" /> Web View
-            </a>
-          </Button>
-          <Button variant="ghost" className="rounded-full" asChild>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="mr-2 h-4 w-4" /> Open
-            </a>
-          </Button>
+          <a
+            href={PROFILE.resumeUrl}
+            download="Priyanshu_Raj_Resume.pdf"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90"
+          >
+            <Download className="h-4 w-4" /> Download PDF
+          </a>
+          <a
+            href={PROFILE.resumeWebUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-border bg-secondary hover:border-primary/40 text-foreground"
+          >
+            <Printer className="h-4 w-4" /> Web View
+          </a>
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground"
+          >
+            <ExternalLink className="h-4 w-4" /> Open
+          </a>
         </div>
-      </motion.div>
+      </header>
 
-      {/* Embedded PDF Preview */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1, duration: 0.45 }}
-        className="rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-sm"
-      >
-        <div className="px-5 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between text-xs font-mono text-slate-500">
+      <div className="rounded-2xl border border-border bg-surface overflow-hidden">
+        <div className="px-5 py-3 border-b border-border flex items-center justify-between text-xs font-mono text-muted-foreground bg-secondary/40">
           <span>Priyanshu_Raj_Resume.pdf</span>
-          <span>A4 • PDF Document</span>
+          <span>PDF Document</span>
         </div>
         <iframe
-          src="/resume.pdf#view=FitH"
+          src={`${PROFILE.resumeUrl}#view=FitH`}
           title="Priyanshu Raj Resume PDF"
-          className="w-full h-[75vh] min-h-[600px] bg-slate-100"
+          className="w-full h-[75vh] min-h-[600px] bg-secondary"
         />
-      </motion.div>
+      </div>
     </div>
   );
 }
