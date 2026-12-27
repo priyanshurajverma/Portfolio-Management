@@ -38,6 +38,24 @@ export async function POST(req: Request) {
       );
     }
 
+    const smtpHost = process.env.SMTP_HOST?.trim();
+    const smtpUser = process.env.SMTP_USER?.trim();
+    const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, "");
+    const smtpPort = Number(process.env.SMTP_PORT?.trim()) || 587;
+    const smtpSecure =
+      smtpPort === 465 ? true : process.env.SMTP_SECURE?.trim() === "true";
+    const emailTo = process.env.EMAIL_TO?.trim() || smtpUser;
+
+    if (!smtpHost || !smtpUser || !smtpPass) {
+      return NextResponse.json(
+        {
+          error:
+            "Email service is not configured yet (SMTP_* env vars missing). Please email rajpriyanshu07sep@gmail.com directly.",
+        },
+        { status: 503 }
+      );
+    }
+
     const cleanSubject =
       typeof subject === "string" && subject.trim()
         ? subject.trim()
@@ -48,24 +66,17 @@ export async function POST(req: Request) {
         ? contactNumber.trim()
         : "";
 
-    if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
-      return NextResponse.json(
-        {
-          error:
-            "Email service is not configured yet (SMTP_* env vars missing). Please email rajpriyanshu07sep@gmail.com directly.",
-        },
-        { status: 503 }
-      );
-    }
-
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT) || 587,
-      secure: process.env.SMTP_SECURE === "true",
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpSecure,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: smtpUser,
+        pass: smtpPass,
       },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
     });
 
     const safeName = escapeHtml(name.trim());
@@ -75,8 +86,8 @@ export async function POST(req: Request) {
     const safeMessage = escapeHtml(message.trim()).replace(/\n/g, "<br>");
 
     await transporter.sendMail({
-      from: process.env.SMTP_USER,
-      to: process.env.EMAIL_TO || process.env.SMTP_USER,
+      from: smtpUser,
+      to: emailTo,
       replyTo: email.trim(),
       subject: `[Portfolio] ${cleanSubject}`,
       text: `Name: ${name.trim()}\nEmail: ${email.trim()}\n${cleanPhone ? `Phone: ${cleanPhone}\n` : ""}Subject: ${cleanSubject}\n\nMessage:\n${message.trim()}`,
@@ -95,11 +106,31 @@ export async function POST(req: Request) {
       { message: "Email sent successfully." },
       { status: 200 }
     );
-  } catch (error) {
-    console.error("Error sending email:", error);
-    return NextResponse.json(
-      { error: "Failed to send email. Please try again later." },
-      { status: 500 }
-    );
+  } catch (error: unknown) {
+    const err = error as {
+      code?: string;
+      responseCode?: number;
+      command?: string;
+      message?: string;
+    };
+    console.error("Error sending email:", {
+      code: err?.code,
+      responseCode: err?.responseCode,
+      command: err?.command,
+      message: err?.message,
+    });
+
+    let userMessage = "Failed to send email. Please try again later.";
+    if (err?.code === "EAUTH" || err?.responseCode === 535 || err?.responseCode === 534) {
+      userMessage =
+        "SMTP authentication failed (check SMTP_USER and Gmail App Password without spaces).";
+    } else if (err?.code === "ESOCKET" || err?.code === "ECONNECTION") {
+      userMessage =
+        "Could not connect to the SMTP server (check SMTP_HOST, SMTP_PORT=587, and SMTP_SECURE=false).";
+    } else if (err?.code === "ETIMEDOUT") {
+      userMessage = "SMTP connection timed out. Please try again.";
+    }
+
+    return NextResponse.json({ error: userMessage }, { status: 500 });
   }
 }
