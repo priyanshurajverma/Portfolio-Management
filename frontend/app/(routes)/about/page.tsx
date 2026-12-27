@@ -3,145 +3,201 @@
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
+import { Briefcase, GraduationCap, MapPin, Sparkles, Award } from "lucide-react";
+import portfolioData from "@/data/data.json";
 
 export default function AboutPage() {
-    useAnalytics();
+  useAnalytics();
 
+  const [aboutData, setAboutData] = useState<any>(portfolioData.about);
+  const [dateStats, setDateStats] = useState<{
+    age: number | null;
+    yearLabel: string;
+    semester: number;
+  }>({ age: null, yearLabel: "2nd", semester: 4 });
+
+  useEffect(() => {
     const birthDate = new Date("2004-09-07");
     const today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
     const m = today.getMonth() - birthDate.getMonth();
     if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-        age--;
+      age--;
     }
-
-    // Dynamic Semester Calculation (Approximate start Aug 2024 for 2nd year lateral? Or just assume 4th sem now)
-    // User said "2 year 4 sem" it must be dynamic.
-    // Assuming 4th sem in Feb 2026. This implies sem increment every ~6 months.
-    // Let's create a helper or just base it on date.
-    // Base: Feb 2026 = 4th Sem. May 2026 = 5th Sem? (Usually Aug/Sept = Odd sem start, Jan/Feb = Even sem start)
-    // Even Sem (4th) starts Jan 2026 -> Ends May/June 2026.
-    // Odd Sem (5th) starts Aug 2026.
-
-    // Simple Logic:
-    // Start Year: 2024 (Admission Year)
-    // Current Year: YYYY
-    // Current Month: MM
-    // Sem = (YYYY - 2024) * 2
-    // If MM > 6 (July+), Sem += 1. Else Sem += 0 (Even Sem).
-    // Let's try: 2026 - 2024 = 2 * 2 = 4. Month Feb (<6). Sem = 4. Correct.
-    // Next year Feb 2027: 3 * 2 = 6. Sem 6. Correct.
-    // Aug 2026: 2 * 2 = 4. Month > 6. Sem = 5. Correct.
-
-    const [aboutData, setAboutData] = useState<any>(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        fetch("/api/data")
-            .then(res => res.json())
-            .then(data => {
-                if (data && data.about) {
-                    setAboutData(data.about);
-                }
-                setLoading(false);
-            })
-            .catch(err => {
-                console.error(err);
-                setLoading(false);
-            });
-    }, []);
 
     const startYear = 2024;
     let semester = (today.getFullYear() - startYear) * 2;
-    if (today.getMonth() >= 6) { // July onwards
-        semester += 1;
+    if (today.getMonth() >= 6) {
+      semester += 1;
     }
-
     const yearOfStudy = Math.ceil(semester / 2);
+    const yearLabel =
+      yearOfStudy === 1
+        ? "1st"
+        : yearOfStudy === 2
+        ? "2nd"
+        : yearOfStudy === 3
+        ? "3rd"
+        : `${yearOfStudy}th`;
 
-    if (loading) {
-        return <div className="flex justify-center py-20"><div className="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin" /></div>;
-    }
+    setDateStats({ age, yearLabel, semester });
 
-    return (
-        <div className="max-w-4xl mx-auto py-12 px-4">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="glass p-8 md:p-12 rounded-2xl border border-slate-200"
-            >
-                <div className="flex flex-col md:flex-row gap-8 items-start">
-                    {/* Profile & Quick Stats */}
-                    <div className="w-full md:w-1/3 space-y-6">
-                        <div className="aspect-square rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 relative">
-                            {/* Profile image */}
-                            <div className="absolute inset-0">
-                                <img src={aboutData?.photoUrl || "/profile.jpeg"} alt="Priyanshu Raj" className="w-full h-full object-cover" />
-                            </div>
-                        </div>
+    fetch("/api/data")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.about) setAboutData(data.about);
+      })
+      .catch(() => {});
+  }, []);
 
-                        <div className="space-y-4">
-                            <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                                <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">Age</p>
-                                <p className="text-2xl font-bold text-slate-900">{age} Years</p>
-                            </div>
-                            <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                                <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">Education</p>
-                                <p className="text-lg font-semibold text-slate-900">B.Tech CSE</p>
-                                <p className="text-md text-primary">{yearOfStudy === 2 ? '2nd' : yearOfStudy === 3 ? '3rd' : yearOfStudy === 4 ? '4th' : yearOfStudy + 'th'} Year, {semester}th Sem</p>
-                                <p className="text-xs text-muted-foreground mt-1">Maharshi Dayanand University</p>
-                            </div>
-                            <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                                <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">Diploma</p>
-                                <p className="text-slate-900 font-medium">Passed 2025</p>
-                                <p className="text-emerald-600 font-bold">8.9 CGPA</p>
-                            </div>
-                        </div>
-                    </div>
+  return (
+    <div className="max-w-5xl mx-auto py-8 sm:py-12 space-y-8">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+        className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-xs"
+      >
+        <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column: Photo + Quick Info */}
+          <div className="md:col-span-4 space-y-4">
+            <div className="aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/90 shadow-xs">
+              <img
+                src={aboutData?.photoUrl || "/profile.jpeg"}
+                alt="Priyanshu Raj"
+                className="w-full h-full object-cover"
+              />
+            </div>
 
-                    {/* Bio & Experience */}
-                    <div className="w-full md:w-2/3 space-y-8">
-                        <div>
-                            <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-slate-900 to-slate-600 bg-clip-text text-transparent">Priyanshu Raj</h1>
-                            <p className="text-xl text-muted-foreground">Full Stack Developer</p>
-                        </div>
-
-                        <div className="space-y-4 text-slate-700 leading-relaxed text-lg">
-                            {aboutData?.bioParagraphs?.map((p: string, idx: number) => (
-                                <p key={idx}>{p}</p>
-                            )) || (
-                                <p>Loading bio...</p>
-                            )}
-                        </div>
-
-                        {aboutData?.currentWorking && (
-                            <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-xl">
-                                <h3 className="text-indigo-900 font-semibold mb-2">Current Focus</h3>
-                                <p className="text-indigo-700 text-sm">{aboutData.currentWorking}</p>
-                            </div>
-                        )}
-
-                        <div className="border-t border-slate-200 pt-8">
-                            <h2 className="text-2xl font-semibold mb-6 flex items-center gap-2">
-                                <span className="w-2 h-8 bg-primary rounded-full inline-block"></span>
-                                Experience
-                            </h2>
-                            <div className="space-y-8">
-                                {aboutData?.experience?.map((exp: any, idx: number) => (
-                                    <div key={idx} className="relative pl-8 border-l border-slate-200 pb-2">
-                                        <div className="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-primary border-2 border-white shadow-sm"></div>
-                                        <h3 className="text-xl font-bold text-slate-900">{exp.title}</h3>
-                                        <p className="text-primary mb-2">{exp.company}</p>
-                                        <p className="text-muted-foreground">
-                                            {exp.description}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
+            <div className="space-y-3">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+                <div className="p-2 rounded-xl bg-white border border-slate-200 text-[#1a73e8]">
+                  <MapPin className="w-4 h-4" />
                 </div>
-            </motion.div>
+                <div>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                    Location
+                  </p>
+                  <p className="text-sm font-semibold text-slate-900">
+                    {aboutData?.location || "Faridabad, India"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <GraduationCap className="w-4 h-4 text-[#1a73e8]" />
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                    B.Tech CSE
+                  </p>
+                </div>
+                <p className="text-sm font-bold text-slate-900">
+                  Maharshi Dayanand University
+                </p>
+                <p className="text-xs font-medium text-[#1a73e8] mt-1">
+                  {dateStats.yearLabel} Year, {dateStats.semester}th Semester
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <Award className="w-3.5 h-3.5 text-[#0f9d58]" />
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      Diploma
+                    </p>
+                  </div>
+                  <p className="text-lg font-extrabold text-[#137333] tabular-nums">
+                    8.9
+                  </p>
+                  <p className="text-[11px] text-slate-500">CGPA (2025)</p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
+                    Age
+                  </p>
+                  <p className="text-lg font-extrabold text-slate-900 tabular-nums">
+                    {dateStats.age ?? "22"}
+                  </p>
+                  <p className="text-[11px] text-slate-500">Years old</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Narrative & Experience */}
+          <div className="md:col-span-8 space-y-8">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e8f0fe] text-[#174ea6] border border-blue-200/80 text-xs font-mono font-medium">
+                About Me
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                {aboutData?.name || "Priyanshu Raj"}
+              </h1>
+              <p className="text-lg font-medium text-slate-500">
+                {aboutData?.role || "Full Stack Software Engineer"}
+              </p>
+            </div>
+
+            <div className="space-y-4 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+              {aboutData?.bioParagraphs?.map((p: string, idx: number) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+
+            {aboutData?.currentWorking && (
+              <div className="p-5 rounded-2xl bg-[#e8f0fe]/60 border border-blue-200/80 space-y-1.5">
+                <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#174ea6]">
+                  <Sparkles className="w-3.5 h-3.5" /> Current Focus
+                </div>
+                <p className="text-slate-800 text-sm leading-relaxed">
+                  {aboutData.currentWorking}
+                </p>
+              </div>
+            )}
+
+            {/* Experience Timeline */}
+            <div className="border-t border-slate-200/80 pt-8 space-y-6">
+              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
+                <div className="p-2 rounded-xl bg-slate-100 text-slate-700">
+                  <Briefcase className="w-4 h-4" />
+                </div>
+                Experience
+              </h2>
+
+              <div className="space-y-6">
+                {aboutData?.experience?.map((exp: any, idx: number) => (
+                  <div
+                    key={exp.id || idx}
+                    className="relative pl-6 border-l-2 border-slate-200 pb-1"
+                  >
+                    <div className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-[#1a73e8] ring-4 ring-blue-50" />
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-lg font-bold text-slate-900">
+                        {exp.title}
+                      </h3>
+                      {exp.period && (
+                        <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                          {exp.period}
+                        </span>
+                      )}
+                    </div>
+                    {exp.company && (
+                      <p className="text-sm font-medium text-[#1a73e8] mt-0.5 mb-2">
+                        {exp.company}
+                      </p>
+                    )}
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {exp.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-    );
+      </motion.div>
+    </div>
+  );
 }

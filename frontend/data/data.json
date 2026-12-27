@@ -1,161 +1,362 @@
 {
   "about": {
+    "name": "Priyanshu Raj",
+    "role": "Full Stack Software Engineer",
+    "location": "Faridabad, Haryana, India",
+    "email": "rajpriyanshu07sep@gmail.com",
+    "github": "https://github.com/priyanshurajverma?tab=repositories",
+    "linkedin": "https://www.linkedin.com/in/priyanshu-raj-ba9828291/",
     "photoUrl": "/profile.jpeg",
     "resumeUrl": "/resume.pdf",
     "bioParagraphs": [
-      "I am a Full Stack Developer currently pursuing my B.Tech in Computer Science and Engineering at Maharshi Dayanand University. I specialize in bridging the gap between complex business requirements and structured, scalable technical architecture.",
-      "My current focus is on building high-performance web applications using Next.js, FastAPI (Python), and MySQL.",
-      "One of my primary current projects is developing a comprehensive Warehouse Management System, where I am applying modern data modeling techniques to solve real-world inventory and logistics challenges."
+      "I am a Full Stack Software Engineer pursuing my B.Tech in Computer Science and Engineering at Maharshi Dayanand University. I specialize in turning complex operational workflows into clean, resilient, scalable software architectures.",
+      "My core engineering stack centers on Next.js, TypeScript, Python (FastAPI), Node.js, and relational data modeling with MySQL and PostgreSQL — shipping production web platforms end to end from database schema to polished UI.",
+      "Currently, I am architecting a comprehensive Warehouse Management System (WMS) focused on real-time inventory accuracy, structured relational modeling, and high-throughput logistics workflows."
     ],
     "experience": [
       {
         "id": "1",
         "title": "Full Stack Engineer",
-        "company": "",
-        "description": "Worked on full-stack development, contributing to the architecture and implementation of scalable web solutions. Hands on Experience in building the modern Wordpress full theme with the contact form ads manager and other features without any external plugins "
+        "company": "Independent & Client Engineering",
+        "period": "2024 — Present",
+        "description": "Designed, built, and deployed multiple production web platforms and utility suites — including scalable Next.js frontends, FastAPI/Node.js backends, and custom plugin-free WordPress themes with integrated contact forms and ad management."
       }
     ],
-    "currentWorking": "One of my primary current projects is developing a comprehensive Warehouse Management System, where I am applying modern data modeling techniques to solve real-world inventory and logistics challenges."
+    "currentWorking": "Architecting a comprehensive Warehouse Management System (WMS) using Next.js, FastAPI, and relational SQL modeling to solve real-world inventory, order routing, and logistics challenges."
   },
+  "skills": [
+    {
+      "category": "Frontend & UI Systems",
+      "subtitle": "Accessible, high-speed interfaces and motion design",
+      "icon": "layout",
+      "accent": "blue",
+      "items": [
+        {
+          "name": "React / Next.js",
+          "level": 95,
+          "tier": "Expert",
+          "note": "App Router, SSR/RSC, API routes",
+          "usedIn": ["Eraser Magic", "Voyage Sifter", "Vaurdin"]
+        },
+        {
+          "name": "TypeScript",
+          "level": 90,
+          "tier": "Advanced",
+          "note": "Strict typing, generics, schema contracts",
+          "usedIn": ["Portfolio Platform", "WMS"]
+        },
+        {
+          "name": "Tailwind CSS",
+          "level": 95,
+          "tier": "Expert",
+          "note": "Design tokens, responsive grids, UI kits",
+          "usedIn": ["Eraser Magic", "Vaurdin"]
+        },
+        {
+          "name": "Framer Motion",
+          "level": 85,
+          "tier": "Advanced",
+          "note": "Spring physics, layoutId, scroll choreography",
+          "usedIn": ["Portfolio Platform"]
+        },
+        {
+          "name": "HTML5 / CSS3 / JS",
+          "level": 95,
+          "tier": "Expert",
+          "note": "Semantic markup, ESNext, Web APIs",
+          "usedIn": ["My99Apps", "All-in-One Downloader"]
+        }
+      ]
+    },
+    {
+      "category": "Backend & APIs",
+      "subtitle": "Structured services, REST APIs, and business logic",
+      "icon": "server",
+      "accent": "emerald",
+      "items": [
+        {
+          "name": "Python / FastAPI",
+          "level": 90,
+          "tier": "Advanced",
+          "note": "Async APIs, Pydantic validation, OpenAPI",
+          "usedIn": ["WMS", "Adhrit Technologies", "Semantic Search"]
+        },
+        {
+          "name": "Node.js / Express",
+          "level": 82,
+          "tier": "Proficient",
+          "note": "REST services, media pipelines, webhooks",
+          "usedIn": ["My99Apps", "All-in-One Downloader"]
+        },
+        {
+          "name": "Django / Flask",
+          "level": 78,
+          "tier": "Proficient",
+          "note": "MVC backends, auth, rapid API prototyping",
+          "usedIn": ["Client Tools"]
+        },
+        {
+          "name": "REST & API Design",
+          "level": 88,
+          "tier": "Advanced",
+          "note": "Pagination, rate limits, error contracts",
+          "usedIn": ["Voyage Sifter", "WMS"]
+        }
+      ]
+    },
+    {
+      "category": "Databases & Data",
+      "subtitle": "Normalized schemas, indexing, and search relevance",
+      "icon": "database",
+      "accent": "indigo",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "level": 85,
+          "tier": "Advanced",
+          "note": "Relational modeling, joins, constraints",
+          "usedIn": ["Portfolio Platform", "WMS"]
+        },
+        {
+          "name": "MySQL",
+          "level": 86,
+          "tier": "Advanced",
+          "note": "Normalized schemas, indexing, transactions",
+          "usedIn": ["WMS"]
+        },
+        {
+          "name": "SQL & Data Modeling",
+          "level": 85,
+          "tier": "Advanced",
+          "note": "ER design, inventory ledger modeling",
+          "usedIn": ["WMS", "E-Commerce Dashboard"]
+        },
+        {
+          "name": "NLP & Semantic Search",
+          "level": 74,
+          "tier": "Working",
+          "note": "Embeddings, similarity ranking in Python",
+          "usedIn": ["Semantic Search System"]
+        }
+      ]
+    },
+    {
+      "category": "Cloud, DevOps & Tooling",
+      "subtitle": "Reproducible delivery, version control, and QA",
+      "icon": "cloud",
+      "accent": "amber",
+      "items": [
+        {
+          "name": "Docker / AWS",
+          "level": 75,
+          "tier": "Proficient",
+          "note": "Containerized builds, cloud deployment",
+          "usedIn": ["Production Apps"]
+        },
+        {
+          "name": "Git / GitHub",
+          "level": 90,
+          "tier": "Advanced",
+          "note": "Branch workflows, releases, code review",
+          "usedIn": ["All Projects"]
+        },
+        {
+          "name": "Postman & API Testing",
+          "level": 86,
+          "tier": "Advanced",
+          "note": "Collection testing, contract verification",
+          "usedIn": ["WMS", "FastAPI Services"]
+        },
+        {
+          "name": "Custom WordPress",
+          "level": 84,
+          "tier": "Proficient",
+          "note": "Zero-plugin themes, forms, ads manager",
+          "usedIn": ["Client Platforms"]
+        }
+      ]
+    }
+  ],
   "projects": [
     {
-      "id": "1",
-      "title": "E-Commerce Dashboard",
-      "description": "A comprehensive dashboard for managing data, visualizing sales trends, and tracking inventory in real-time.",
-      "tags": [
-        "Next.js",
-        "Recharts",
-        "Supabase"
+      "id": "wms",
+      "title": "Warehouse Management System",
+      "category": "Systems",
+      "status": "In Progress",
+      "featured": true,
+      "description": "End-to-end warehouse & inventory platform engineered with structured relational data modeling to manage stock movements, SKU tracking, order routing, and operational reporting.",
+      "highlights": [
+        "Normalized SQL ledger model for real-time stock accuracy",
+        "FastAPI async REST layer with strict schema validation",
+        "Responsive Next.js operations dashboard for logistics teams"
       ],
-      "demoUrl": "#",
-      "repoUrl": "#",
+      "tags": ["Next.js", "FastAPI", "MySQL", "TypeScript"],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/priyanshurajverma?tab=repositories",
       "image": "/projects/ecommerce.png"
-    },
-    {
-      "id": "2",
-      "title": "AI Content Generator",
-      "description": "SaaS application that uses OpenAI GPT-3 to generate marketing copy and blog posts for users.",
-      "tags": [
-        "React",
-        "FastAPI",
-        "OpenAI"
-      ],
-      "demoUrl": "#",
-      "repoUrl": "#",
-      "image": "/projects/ai.png"
-    },
-    {
-      "id": "3",
-      "title": "Task Management App",
-      "description": "Collaborative task manager with real-time updates and team workspace features.",
-      "tags": [
-        "Vue.js",
-        "Firebase",
-        "Tailwind"
-      ],
-      "demoUrl": "#",
-      "repoUrl": "#",
-      "image": "/projects/task.png"
-    },
-    {
-      "id": "4",
-      "title": "Portfolio Platform",
-      "description": "The very site you are looking at! Built with Next.js, FastAPI, and Glassmorphism design.",
-      "tags": [
-        "Next.js",
-        "FastAPI",
-        "PostgreSQL"
-      ],
-      "demoUrl": "/",
-      "repoUrl": "#",
-      "image": "/projects/portfolio.png"
     },
     {
       "id": "5",
       "title": "Eraser Magic",
-      "description": "AI-powered tool to remove unwanted objects, watermarks, and backgrounds from images, PDFs, and videos seamlessly.",
-      "tags": [
-        "Next.js",
-        "Tailwind",
-        "AI"
+      "category": "AI & Tools",
+      "status": "Live",
+      "featured": true,
+      "description": "AI-powered media utility platform to remove unwanted objects, watermarks, and backgrounds from images, PDFs, and videos seamlessly in the browser.",
+      "highlights": [
+        "Fast, clean workflow for images, PDFs, and video assets",
+        "SEO-optimized Next.js architecture for high organic traffic",
+        "Responsive mobile-first UI built with Tailwind CSS"
       ],
+      "tags": ["Next.js", "Tailwind CSS", "AI"],
       "demoUrl": "https://erasermagic.com/",
-      "repoUrl": "#",
+      "repoUrl": "",
       "image": "/projects/erasermagic.png"
-    },
-    {
-      "id": "6",
-      "title": "My99Apps",
-      "description": "A comprehensive collection of 99+ free online tools for video, audio, PDF, and image processing with fast and secure execution.",
-      "tags": [
-        "React",
-        "Node.js",
-        "Tools"
-      ],
-      "demoUrl": "https://my99apps.com/",
-      "repoUrl": "#",
-      "image": "/projects/my99apps.png"
-    },
-    {
-      "id": "7",
-      "title": "All-in-One Downloader",
-      "description": "Versatile online tool to quickly download high-quality videos and extract audio from across various platforms effortlessly.",
-      "tags": [
-        "Next.js",
-        "Express",
-        "API"
-      ],
-      "demoUrl": "https://allinonevideodownload.com/",
-      "repoUrl": "#",
-      "image": "/projects/allinone.png"
     },
     {
       "id": "8",
       "title": "Voyage Sifter",
-      "description": "An advanced flight search platform to easily compare and book affordable round-trip and one-way flights from 500+ airlines.",
-      "tags": [
-        "React",
-        "Next.js",
-        "API"
+      "category": "Production",
+      "status": "Live",
+      "featured": true,
+      "description": "Flight discovery and comparison platform helping travelers search and compare affordable round-trip and one-way fares across 500+ airlines.",
+      "highlights": [
+        "Multi-airline fare comparison and search aggregation APIs",
+        "Clean filtering UX designed for fast decision making",
+        "Production-deployed React & Next.js web application"
       ],
+      "tags": ["React", "Next.js", "REST API"],
       "demoUrl": "https://voyagesifter.com/",
-      "repoUrl": "#",
+      "repoUrl": "",
       "image": "/projects/voyagesifter.png"
+    },
+    {
+      "id": "6",
+      "title": "My99Apps",
+      "category": "AI & Tools",
+      "status": "Live",
+      "featured": true,
+      "description": "All-in-one online utility suite offering 99+ fast, privacy-focused tools for video, audio, PDF, and image processing directly on the web.",
+      "highlights": [
+        "99+ modular browser & server tools in one unified platform",
+        "Lightweight Node.js processing pipeline with quick execution",
+        "Consistent, intuitive tool discovery experience"
+      ],
+      "tags": ["React", "Node.js", "Utilities"],
+      "demoUrl": "https://my99apps.com/",
+      "repoUrl": "",
+      "image": "/projects/my99apps.png"
     },
     {
       "id": "9",
       "title": "Adhrit Technologies",
-      "description": "Corporate website focusing on IIoT, digitalization, and smart automation bridging software intelligence and industrial systems.",
-      "tags": [
-        "React",
-        "FastAPI",
-        "IIoT"
+      "category": "Production",
+      "status": "Live",
+      "featured": true,
+      "description": "Enterprise corporate website showcasing IIoT, digitalization, and smart industrial automation solutions bridging software intelligence with physical systems.",
+      "highlights": [
+        "Modern industrial-tech branding and clear product storytelling",
+        "FastAPI-backed service layer for inquiries and data",
+        "Performance-tuned responsive pages across devices"
       ],
+      "tags": ["React", "FastAPI", "IIoT"],
       "demoUrl": "https://www.adhrittechnologies.in/",
-      "repoUrl": "#",
+      "repoUrl": "",
       "image": "/projects/adhrit.png"
+    },
+    {
+      "id": "7",
+      "title": "All-in-One Downloader",
+      "category": "AI & Tools",
+      "status": "Live",
+      "featured": true,
+      "description": "Versatile web application to download high-quality videos and extract clean audio streams across supported online platforms with minimal friction.",
+      "highlights": [
+        "Express API integration for reliable media extraction",
+        "Minimal, distraction-free paste-and-download UX",
+        "Cross-device responsive design"
+      ],
+      "tags": ["Next.js", "Express", "API"],
+      "demoUrl": "https://allinonevideodownload.com/",
+      "repoUrl": "",
+      "image": "/projects/allinone.png"
     },
     {
       "id": "10",
       "title": "Vaurdin",
-      "description": "Professional web platform emphasizing refined UI/UX design with scalable backend infrastructure tailored for exceptional user experience.",
-      "tags": [
-        "Next.js",
-        "Tailwind",
-        "Design"
+      "category": "Production",
+      "status": "Live",
+      "featured": false,
+      "description": "Modern web platform emphasizing refined UI/UX craft and scalable backend architecture tailored for smooth customer engagement.",
+      "highlights": [
+        "Polished visual hierarchy and clean component system",
+        "Built for fast load speeds and maintainability",
+        "Production deployment with responsive layout"
       ],
+      "tags": ["Next.js", "Tailwind CSS", "UI/UX"],
       "demoUrl": "https://www.vaurdin.in/",
-      "repoUrl": "#",
+      "repoUrl": "",
       "image": "/projects/vaurdin.png"
+    },
+    {
+      "id": "semantic-search",
+      "title": "Semantic Search System",
+      "category": "AI & Tools",
+      "status": "Completed",
+      "featured": false,
+      "description": "NLP-driven semantic search engine built with Python to rank documents by conceptual meaning rather than exact keyword overlap.",
+      "highlights": [
+        "Meaning-aware query matching using Python NLP pipelines",
+        "Improved retrieval relevance over lexical search",
+        "Modular indexing architecture for fast experimentation"
+      ],
+      "tags": ["Python", "NLP", "Search"],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/priyanshurajverma?tab=repositories",
+      "image": "/projects/ai.png"
+    },
+    {
+      "id": "4",
+      "title": "Portfolio Platform",
+      "category": "Systems",
+      "status": "Live",
+      "featured": false,
+      "description": "This engineering portfolio built with Next.js 16, TypeScript, Tailwind CSS v4, and Framer Motion — featuring interactive skill matrices, filterable case studies, and local AI assistant.",
+      "highlights": [
+        "Refactored Tailwind v4 design token architecture",
+        "Smooth Framer Motion spring choreography & layout transitions",
+        "Interactive local assistant grounded in portfolio data"
+      ],
+      "tags": ["Next.js", "TypeScript", "Framer Motion"],
+      "demoUrl": "/",
+      "repoUrl": "https://github.com/priyanshurajverma?tab=repositories",
+      "image": "/projects/portfolio.png"
+    },
+    {
+      "id": "3",
+      "title": "Task Management App",
+      "category": "Systems",
+      "status": "Completed",
+      "featured": false,
+      "description": "Collaborative task tracker with structured team workspaces, real-time state updates, and intuitive workflow organization.",
+      "highlights": [
+        "Real-time workspace syncing",
+        "Clean status grouping and keyboard-friendly UX"
+      ],
+      "tags": ["React", "Firebase", "Tailwind CSS"],
+      "demoUrl": "",
+      "repoUrl": "https://github.com/priyanshurajverma?tab=repositories",
+      "image": "/projects/task.png"
     }
   ],
   "blogs": [
     {
       "id": "1778005127459",
       "title": "AI Boom in 2026: How Artificial Intelligence is Changing Everyday Life",
-      "excerpt": "Artificial Intelligence (AI) is no longer a futuristic concept—it’s becoming part of our everyday lives in 2026. From smart assistants to automated workflows, AI is transforming how we work, communicate, and even think.",
-      "content": "AI is Everywhere Now\n\nIn recent months, AI tools have exploded in popularity. Whether it's content creation, coding, or customer service, AI is reducing human effort and increasing efficiency.\n\nCompanies are rapidly adopting AI to:\n\nAutomate repetitive tasks\nImprove customer experience\nAnalyze massive data in seconds\n AI in Tech Industry\n\nDevelopers are now using AI tools to write code faster. Tools like AI copilots are helping programmers build applications in minutes instead of hours.\n\nStartups are also leveraging AI to:\n\nBuild SaaS products faster\nReduce operational costs\nCompete with larger companies\nAI in Daily Life\n\nYou might not notice it, but AI is already around you:\n\nSmart recommendations on apps\nVoice assistants\nPersonalized ads\nChatbots for support\n\nAI is quietly shaping your digital experience every day.",
-      "coverImage": "https://medium.com/@techinfintrix/how-ai-is-transforming-everyday-life-in-2026-what-you-need-to-know-3dbedcc82cd5",
+      "excerpt": "Artificial Intelligence (AI) is no longer a futuristic concept—it’s becoming part of our everyday lives in 2026. From smart assistants to automated workflows, AI is transforming how we work, communicate, and build software.",
+      "content": "## AI is Everywhere Now\n\nIn recent months, AI tools have exploded in popularity. Whether it's content creation, coding, or customer service, AI is reducing manual effort and increasing engineering efficiency.\n\nCompanies are rapidly adopting AI to:\n\n- Automate repetitive workflows\n- Improve customer experience\n- Analyze massive datasets in seconds\n\n## AI in the Tech Industry\n\nDevelopers are now using AI tools to write, debug, and refactor code faster. AI copilots help engineers go from idea to working architecture in a fraction of the time.\n\nStartups are also leveraging AI to:\n\n- Build SaaS products faster\n- Reduce operational costs\n- Compete effectively with larger engineering teams\n\n## AI in Daily Life\n\nEven when it's subtle, AI shapes modern software experiences:\n\n- Smart recommendations on apps\n- Voice assistants\n- Context-aware search and filtering\n- Intelligent support assistants\n\nAI is steadily becoming an invisible infrastructure layer across everyday digital products.",
+      "coverImage": "/projects/ai.png",
+      "externalUrl": "https://medium.com/@techinfintrix/how-ai-is-transforming-everyday-life-in-2026-what-you-need-to-know-3dbedcc82cd5",
+      "readTime": "4 min read",
       "date": "2026-05-05T18:18:47.459Z"
     }
   ]

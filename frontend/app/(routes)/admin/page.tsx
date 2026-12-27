@@ -30,7 +30,8 @@ export default function AdminPage() {
             if (res.ok) {
                 setIsAuthenticated(true);
             } else {
-                setAuthError("Incorrect password");
+                const body = await res.json().catch(() => ({}));
+                setAuthError(body.error || "Incorrect password");
             }
         } catch (error) {
             setAuthError("Authentication failed");
@@ -53,15 +54,19 @@ export default function AdminPage() {
     const handleSave = async () => {
         setSaving(true);
         try {
-            await fetch("/api/data", {
+            const res = await fetch("/api/data", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(data)
             });
+            if (!res.ok) {
+                const body = await res.json().catch(() => ({}));
+                throw new Error(body.error || "Failed to save data");
+            }
             alert("Data saved successfully!");
-        } catch (e) {
+        } catch (e: any) {
             console.error(e);
-            alert("Failed to save data");
+            alert(e?.message || "Failed to save data");
         }
         setSaving(false);
     };
